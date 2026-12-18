@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloudflare Static · 前端特效演示合集</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #151b32;
+    --card-hover: #1d2647;
+    --accent: #6ee7ff;
+    --accent2: #a78bfa;
+    --text: #e8ecff;
+    --muted: #97a3c9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2450 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 56px 20px 80px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 48px; }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    border: 1px solid rgba(110,231,255,.35);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 14px;
+  }
+  header p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.06);
+    border-radius: 16px;
+    padding: 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  a.card:hover {
+    transform: translateY(-6px);
+    background: var(--card-hover);
+    border-color: rgba(110,231,255,.45);
+  }
+  .icon {
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    font-size: 24px;
+    background: linear-gradient(135deg, rgba(110,231,255,.18), rgba(167,139,250,.18));
+    border-radius: 12px;
+  }
+  .card h2 { font-size: 17px; font-weight: 700; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }
+  .arrow { color: var(--accent); font-size: 14px; font-weight: 600; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 56px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">CLOUDFLARE STATIC</span>
+    <h1>前端特效演示合集</h1>
+    <p>纯 HTML / CSS / JavaScript 实现的经典网页特效，点击卡片即可在线预览。<br>本站由 Cloudflare Pages 静态托管。</p>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>共 <span id="count">0</span> 个演示 · 源码来自 webPages · Deployed on Cloudflare</footer>
+</div>
+
+<script>
+  const demos = [
+    { icon: "🕐", name: "Canvas 时钟", file: "canvas时钟/index.html", desc: "基于 Canvas 绘制的动态指针时钟。" },
+    { icon: "⏳", name: "CSS3 Loading 动画", file: "css3游戏loading动画/pra.html", desc: "纯 CSS3 打造的游戏加载动画。" },
+    { icon: "✈️", name: "jQuery 纸飞机", file: "jQuery实现纸飞机/index.html", desc: "jQuery 实现的纸飞机飞行效果。" },
+    { icon: "🖼️", name: "jQuery 拖拽替换", file: "jQuery拖拽替换效果/index.html", desc: "拖拽图片进行位置替换的交互。" },
+    { icon: "🔄", name: "Monica 旋转模仿", file: "Monica旋转模仿/index.html", desc: "模仿 Monica 的旋转视觉特效。" },
+    { icon: "🎲", name: "Monica 旋转魔方", file: "Monica旋转魔方/index.html", desc: "3D 旋转魔方形变的动画效果。" },
+    { icon: "🌧️", name: "代码雨瀑布流", file: "原生js仿代码雨瀑布流/原生js仿代码雨瀑布流.html", desc: "原生 JS 实现的黑客帝国代码雨。" },
+    { icon: "🖼️", name: "图片折叠", file: "图片折叠/demo.html", desc: "多张图片拼接折叠的展示特效。" },
+    { icon: "🎮", name: "小霸王其乐无穷", file: "小霸王其乐无穷/index.html", desc: "怀旧游戏机风格的开场动画。" },
+    { icon: "🕰️", name: "抖音热门时钟", file: "抖音上很火的时钟/demo.html", desc: "抖音上流行的创意时钟特效。" },
+    { icon: "🔢", name: "数字时钟", file: "数字时钟/demo.html", desc: "jQuery 实现的翻页数字时钟。" },
+    { icon: "🎚️", name: "日食音量调节器", file: "日食音量调节器/index.html", desc: "日食风格的音量调节交互控件。" },
+    { icon: "✨", name: "星空特效", file: "星空特效/index.html", desc: "闪烁星空的粒子背景动画。" },
+    { icon: "👽", name: "CSS3 外星人动画", file: "纯css3实现外星人动画/index.html", desc: "纯 CSS3 实现的外星人场景动画。" },
+    { icon: "🧊", name: "CSS3 3D 立方体", file: "纯CSS3超炫酷3D旋转立方体动画特效/index.html", desc: "超炫酷的 3D 旋转立方体特效。" },
+    { icon: "📖", name: "翻书效果", file: "翻书/demo.html", desc: "模拟真实书本翻页的动画。" },
+    { icon: "🕳️", name: "黑洞", file: "黑洞/index.html", desc: "黑洞吞噬效果的视觉特效页面。" }
+  ];
+
+  const grid = document.getElementById("grid");
+  demos.forEach(d => {
+    const a = document.createElement("a");
+    a.className = "card";
+    a.href = encodeURI(d.file);
+    a.innerHTML =
+      '<div class="icon">' + d.icon + '</div>' +
+      '<h2>' + d.name + '</h2>' +
+      '<p>' + d.desc + '</p>' +
+      '<span class="arrow">在线预览 →</span>';
+    grid.appendChild(a);
+  });
+  document.getElementById("count").textContent = demos.length;
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+name = "cloudflare-static"
+compatibility_date = "2026-12-18"
+
+# Static assets-only Worker: no `main` entry required.
+# This directory holds the webPages demos served by Cloudflare.
+[assets]
+directory = "./public"
