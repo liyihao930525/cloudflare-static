@@ -1,888 +1,31 @@
-// <!--GAMFC-->version base on commit 43fad05dcdae3b723c53c226f8181fc5bd47223e, time is 2023-06-22 15:20:02 UTC<!--GAMFC-END-->.
-// @ts-ignore
-import { connect } from "cloudflare:sockets";
+import{connect as de}from"cloudflare:sockets";let k="86c50e3a-5b87-49dd-bd20-03c7f2735e40";const ne=["pyip.ygkkk.dpdns.org"],te=[""];let N="www.visa.com.sg",A="www.visa.com",T="cis.visa.com",S="africa.visa.com",P="www.visa.com.sg",H="www.visaeurope.at",R="www.visa.com.mt",z="qa.visamiddleeast.com",i="usa.visa.com",c="myanmar.visa.com",l="www.visa.com.tw",p="www.visaeurope.ch",$="www.visa.com.br",_="www.visasoutheasteurope.com",U="80",E="8080",L="8880",W="2052",j="2082",O="2086",G="2095",y="443",h="8443",b="2053",f="2083",w="2087",g="2096",C=ne[Math.floor(Math.random()*ne.length)],X=C.match(/:(\d+)$/)?C.match(/:(\d+)$/)[1]:"443";const ie="https://cloudflare-dns.com/dns-query";if(!oe(k))throw new Error("uuid is not valid");var Te={async fetch(t,e,V){try{const u=(t.method||"GET").toUpperCase(),m=(t.headers&&t.headers.get("Upgrade")||"").toLowerCase(),F=decodeURIComponent(new URL(t.url).pathname),r=!!(typeof k<"u"&&k&&F.indexOf(k)>=0);if((u==="GET"||u==="HEAD")&&m!=="websocket"&&!r&&e.ASSETS){const s=await e.ASSETS.fetch(t);if(s&&s.status!==404&&s.status!==410)return s}}catch{}try{const{proxyip:u}=e;if(k=e.uuid||k,u)if(u.includes("]:")){let r=u.lastIndexOf(":");X=u.slice(r+1),C=u.slice(0,r)}else!u.includes("]:")&&!u.includes("]")?[C,X="443"]=u.split(":"):(X="443",C=u);else if(C.includes("]:")){let r=C.lastIndexOf(":");X=C.slice(r+1),C=C.slice(0,r)}else{const r=C.match(/^(.*?)(?::(\d+))?$/);C=r[1];let s=r[2]||"443";console.log("IP:",C,"Port:",s)}console.log("ProxyIP:",C),console.log("ProxyPort:",X),N=e.cdnip||N,A=e.ip1||A,T=e.ip2||T,S=e.ip3||S,P=e.ip4||P,H=e.ip5||H,R=e.ip6||R,z=e.ip7||z,i=e.ip8||i,c=e.ip9||c,l=e.ip10||l,p=e.ip11||p,$=e.ip12||$,_=e.ip13||_,U=e.pt1||U,E=e.pt2||E,L=e.pt3||L,W=e.pt4||W,j=e.pt5||j,O=e.pt6||O,G=e.pt7||G,y=e.pt8||y,h=e.pt9||h,b=e.pt10||b,f=e.pt11||f,w=e.pt12||w,g=e.pt13||g;const m=t.headers.get("Upgrade"),F=new URL(t.url);if(!m||m!=="websocket"){const r=new URL(t.url);switch(r.pathname){case`/${k}`:{const a=Fe(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/html;charset=utf-8"}})}case`/${k}/ty`:{const a=Ce(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/cl`:{const a=Ve(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/sb`:{const a=me(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}})}case`/${k}/pty`:{const a=ke(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/pcl`:{const a=ve(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/psb`:{const a=xe(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}})}default:if(te.includes(""))return new Response(JSON.stringify(t.cf,null,4),{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}});const s=te[Math.floor(Math.random()*te.length)],n=new Headers(t.headers);n.set("cf-connecting-ip","1.2.3.4"),n.set("x-forwarded-for","1.2.3.4"),n.set("x-real-ip","1.2.3.4"),n.set("referer","https://www.google.com/search?q=edtunnel");const o="https://"+s+r.pathname+r.search;let d=new Request(o,{method:t.method,headers:n,body:t.body,redirect:"manual"});const v=await fetch(d,{redirect:"manual"});return[301,302].includes(v.status)?new Response(`Redirects to ${s} are not allowed.`,{status:403,statusText:"Forbidden"}):v}}else{if(F.pathname.includes("/pyip=")){const r=F.pathname.split("=")[1];if(ce(r))if(C=r,C.includes("]:")){let s=C.lastIndexOf(":");X=C.slice(s+1),C=C.slice(0,s)}else!C.includes("]:")&&!C.includes("]")?[C,X="443"]=C.split(":"):X="443"}return await le(t)}}catch(u){let m=u;return new Response(m.toString())}}};function ce(t){var e=/^[\s\S]*$/;return e.test(t)}async function le(t){const e=new WebSocketPair,[V,u]=Object.values(e);u.accept();let m="",F="";const r=(a,B)=>{console.log(`[${m}:${F}] ${a}`,B||"")},s=t.headers.get("sec-websocket-protocol")||"",n=_e(u,s,r);let o={value:null},d=null,v=!1;return n.pipeTo(new WritableStream({async write(a,B){if(v&&d)return d(a);if(o.value){const I=o.value.writable.getWriter();await I.write(a),I.releaseLock();return}const{hasError:J,message:ue,portRemote:K=443,addressRemote:Y="",rawDataIndex:M,cloudflareVersion:Q=new Uint8Array([0,0]),isUDP:Z}=await ye(a,k);if(m=Y,F=`${K}--${Math.random()} ${Z?"udp ":"tcp "} `,J)throw new Error(ue);if(Z)if(K===53)v=!0;else throw new Error("UDP proxy only enable for DNS which is port 53");const q=new Uint8Array([Q[0],0]),D=a.slice(M);if(v){const{write:I}=await ge(u,q,r);d=I,d(D);return}$e(o,Y,K,D,u,q,r)},close(){r("readableWebSocketStream is close")},abort(a){r("readableWebSocketStream is abort",JSON.stringify(a))}})).catch(a=>{r("readableWebSocketStream pipeTo error",a)}),new Response(null,{status:101,webSocket:V})}async function se(t){try{const e=await pe();return e?e.users.some(u=>u.uuid===t):!1}catch(e){return console.error("Error:",e),!1}}async function pe(){return{users:[]}}async function $e(t,e,V,u,m,F,r){async function s(d,v){/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?).){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(d)&&(d=`${atob("d3d3Lg==")}${d}${atob("LnNzbGlwLmlv")}`);const a=de({hostname:d,port:v});t.value=a,r(`connected to ${d}:${v}`);const B=a.writable.getWriter();return await B.write(u),B.releaseLock(),a}async function n(){const d=await s(C||e,X||V);d.closed.catch(v=>{console.log("retry tcpSocket closed error",v)}).finally(()=>{ee(m)}),ae(d,m,F,null,r)}const o=await s(e,V);ae(o,m,F,n,r)}function _e(t,e,V){let u=!1;return new ReadableStream({start(F){t.addEventListener("message",n=>{if(u)return;const o=n.data;F.enqueue(o)}),t.addEventListener("close",()=>{ee(t),!u&&F.close()}),t.addEventListener("error",n=>{V("webSocketServer has error"),F.error(n)});const{earlyData:r,error:s}=he(e);s?F.error(s):r&&F.enqueue(r)},pull(F){},cancel(F){u||(V(`ReadableStream was canceled, due to ${F}`),u=!0,ee(t))}})}async function ye(t,e){if(t.byteLength<24)return{hasError:!0,message:"invalid data"};const V=new Uint8Array(t.slice(0,1));let u=!1,m=!1;const F=new Uint8Array(t.slice(1,17)),r=we(F),s=e.includes(",")?e.split(","):[e],n=await se(r);if(u=s.some(Z=>n||r===Z.trim()),console.log(`checkUuidInApi: ${await se(r)}, userID: ${r}`),!u)return{hasError:!0,message:"invalid user"};const o=new Uint8Array(t.slice(17,18))[0],d=new Uint8Array(t.slice(18+o,18+o+1))[0];if(d!==1)if(d===2)m=!0;else return{hasError:!0,message:`command ${d} is not support, command 01-tcp,02-udp,03-mux`};const v=18+o+1,a=t.slice(v,v+2),B=new DataView(a).getUint16(0);let J=v+2;const K=new Uint8Array(t.slice(J,J+1))[0];let Y=0,M=J+1,Q="";switch(K){case 1:Y=4,Q=new Uint8Array(t.slice(M,M+Y)).join(".");break;case 2:Y=new Uint8Array(t.slice(M,M+1))[0],M+=1,Q=new TextDecoder().decode(t.slice(M,M+Y));break;case 3:Y=16;const Z=new DataView(t.slice(M,M+Y)),q=[];for(let D=0;D<8;D++)q.push(Z.getUint16(D*2).toString(16));Q=q.join(":");break;default:return{hasError:!0,message:`invild  addressType is ${K}`}}return Q?{hasError:!1,addressRemote:Q,addressType:K,portRemote:B,rawDataIndex:M+Y,cloudflareVersion:V,isUDP:m}:{hasError:!0,message:`addressValue is empty, addressType is ${K}`}}async function ae(t,e,V,u,m){let F=0,r=[],s=V,n=!1;await t.readable.pipeTo(new WritableStream({start(){},async write(o,d){n=!0,e.readyState!==re&&d.error("webSocket.readyState is not open, maybe close"),s?(e.send(await new Blob([s,o]).arrayBuffer()),s=null):e.send(o)},close(){m(`remoteConnection!.readable is close with hasIncomingData is ${n}`)},abort(o){console.error("remoteConnection!.readable abort",o)}})).catch(o=>{console.error("remoteSocketToWS has exception ",o.stack||o),ee(e)}),n===!1&&u&&(m("retry"),u())}function he(t){if(!t)return{error:null};try{t=t.replace(/-/g,"+").replace(/_/g,"/");const e=atob(t);return{earlyData:Uint8Array.from(e,u=>u.charCodeAt(0)).buffer,error:null}}catch(e){return{error:e}}}function oe(t){return/^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(t)}const re=1,be=2;function ee(t){try{(t.readyState===re||t.readyState===be)&&t.close()}catch(e){console.error("safeCloseWebSocket error",e)}}const x=[];for(let t=0;t<256;++t)x.push((t+256).toString(16).slice(1));function fe(t,e=0){return(x[t[e+0]]+x[t[e+1]]+x[t[e+2]]+x[t[e+3]]+"-"+x[t[e+4]]+x[t[e+5]]+"-"+x[t[e+6]]+x[t[e+7]]+"-"+x[t[e+8]]+x[t[e+9]]+"-"+x[t[e+10]]+x[t[e+11]]+x[t[e+12]]+x[t[e+13]]+x[t[e+14]]+x[t[e+15]]).toLowerCase()}function we(t,e=0){const V=fe(t,e);if(!oe(V))throw TypeError("Stringified UUID is invalid");return V}async function ge(t,e,V){let u=!1;const m=new TransformStream({start(r){},transform(r,s){for(let n=0;n<r.byteLength;){const o=r.slice(n,n+2),d=new DataView(o).getUint16(0),v=new Uint8Array(r.slice(n+2,n+2+d));n=n+2+d,s.enqueue(v)}},flush(r){}});m.readable.pipeTo(new WritableStream({async write(r){const n=await(await fetch(ie,{method:"POST",headers:{"content-type":"application/dns-message"},body:r})).arrayBuffer(),o=n.byteLength,d=new Uint8Array([o>>8&255,o&255]);t.readyState===re&&(V(`doh success and dns message length is ${o}`),u?t.send(await new Blob([d,n]).arrayBuffer()):(t.send(await new Blob([e,d,n]).arrayBuffer()),u=!0))}})).catch(r=>{V("dns udp has error"+r)});const F=m.writable.getWriter();return{write(r){F.write(r)}}}function Fe(t,e){const V=`vless://${t}@${N}:8880?encryption=none&security=none&type=ws&host=${e}&path=%2F%3Fed%3D2560#${e}`,u=`vless://${t}@${N}:8443?encryption=none&security=tls&type=ws&host=${e}&sni=${e}&fp=random&path=%2F%3Fed%3D2560#${e}`,m=`\u752C\u54E5\u535A\u5BA2\u5730\u5740\uFF1Ahttps://ygkkk.blogspot.com
+\u752C\u54E5YouTube\u9891\u9053\uFF1Ahttps://www.youtube.com/@ygkkk
+\u752C\u54E5TG\u7535\u62A5\u7FA4\u7EC4\uFF1Ahttps://t.me/ygkkktg
+\u752C\u54E5TG\u7535\u62A5\u9891\u9053\uFF1Ahttps://t.me/ygkkktgpd
 
-// How to generate your own UUID:
-// [Windows] Press "Win + R", input cmd and run:  Powershell -NoExit -Command "[guid]::NewGuid()"
-let userID = "86c50e3a-5b87-49dd-bd20-03c7f2735e40";
-
-const proxyIPs = ["pyip.ygkkk.dpdns.org"];
-const cn_hostnames = [''];
-let CDNIP = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d\u002e\u0073\u0067'
-// http_ip
-let IP1 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d'
-let IP2 = '\u0063\u0069\u0073\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d'
-let IP3 = '\u0061\u0066\u0072\u0069\u0063\u0061\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d'
-let IP4 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d\u002e\u0073\u0067'
-let IP5 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u0065\u0075\u0072\u006f\u0070\u0065\u002e\u0061\u0074'
-let IP6 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d\u002e\u006d\u0074'
-let IP7 = '\u0071\u0061\u002e\u0076\u0069\u0073\u0061\u006d\u0069\u0064\u0064\u006c\u0065\u0065\u0061\u0073\u0074\u002e\u0063\u006f\u006d'
-
-// https_ip
-let IP8 = '\u0075\u0073\u0061\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d'
-let IP9 = '\u006d\u0079\u0061\u006e\u006d\u0061\u0072\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d'
-let IP10 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d\u002e\u0074\u0077'
-let IP11 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u0065\u0075\u0072\u006f\u0070\u0065\u002e\u0063\u0068'
-let IP12 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u002e\u0063\u006f\u006d\u002e\u0062\u0072'
-let IP13 = '\u0077\u0077\u0077\u002e\u0076\u0069\u0073\u0061\u0073\u006f\u0075\u0074\u0068\u0065\u0061\u0073\u0074\u0065\u0075\u0072\u006f\u0070\u0065\u002e\u0063\u006f\u006d'
-
-// http_port
-let PT1 = '80'
-let PT2 = '8080'
-let PT3 = '8880'
-let PT4 = '2052'
-let PT5 = '2082'
-let PT6 = '2086'
-let PT7 = '2095'
-
-// https_port
-let PT8 = '443'
-let PT9 = '8443'
-let PT10 = '2053'
-let PT11 = '2083'
-let PT12 = '2087'
-let PT13 = '2096'
-
-let proxyIP = proxyIPs[Math.floor(Math.random() * proxyIPs.length)];
-let proxyPort = proxyIP.match(/:(\d+)$/) ? proxyIP.match(/:(\d+)$/)[1] : '443';
-const dohURL = "https://cloudflare-dns.com/dns-query";
-if (!isValidUUID(userID)) {
-  throw new Error("uuid is not valid");
-}
-
-export default {
-  /**
-   * @param {any} request
-   * @param {{uuid: string, proxyip: string, cdnip: string, ip1: string, ip2: string, ip3: string, ip4: string, ip5: string, ip6: string, ip7: string, ip8: string, ip9: string, ip10: string, ip11: string, ip12: string, ip13: string, pt1: string, pt2: string, pt3: string, pt4: string, pt5: string, pt6: string, pt7: string, pt8: string, pt9: string, pt10: string, pt11: string, pt12: string, pt13: string}} env
-   * @param {any} ctx
-   * @returns {Promise<Response>}
-   */
-  async fetch(request, env, ctx) {
-    // === 静态资源优先转发 (Pages Advanced Mode) ===
-    try {
-      const __m = (request.method || "GET").toUpperCase();
-      const __up = ((request.headers && request.headers.get("Upgrade")) || "").toLowerCase();
-      const __p = decodeURIComponent(new URL(request.url).pathname);
-      // 路径含 uuid = 节点路径，交给 VLESS 代理；其余 GET 走静态
-      const __isNode = !!(typeof userID !== "undefined" && userID && __p.indexOf(userID) >= 0);
-      if ((__m === "GET" || __m === "HEAD") && __up !== "websocket" && !__isNode && env.ASSETS) {
-        const __r = await env.ASSETS.fetch(request);
-        if (__r && __r.status !== 404 && __r.status !== 410) {
-          return __r;
-        }
-      }
-    } catch (__e) {}
-    // === 静态转发结束 ===
-    try {
-      const { proxyip } = env;
-      userID = env.uuid || userID;
-			if (proxyip) {
-				if (proxyip.includes(']:')) {
-					let lastColonIndex = proxyip.lastIndexOf(':');
-					proxyPort = proxyip.slice(lastColonIndex + 1);
-					proxyIP = proxyip.slice(0, lastColonIndex);
-					
-				} else if (!proxyip.includes(']:') && !proxyip.includes(']')) {
-					[proxyIP, proxyPort = '443'] = proxyip.split(':');
-				} else {
-					proxyPort = '443';
-					proxyIP = proxyip;
-				}				
-			} else {
-				if (proxyIP.includes(']:')) {
-					let lastColonIndex = proxyIP.lastIndexOf(':');
-					proxyPort = proxyIP.slice(lastColonIndex + 1);
-					proxyIP = proxyIP.slice(0, lastColonIndex);	
-				} else {
-					const match = proxyIP.match(/^(.*?)(?::(\d+))?$/);
-					proxyIP = match[1];
-					let proxyPort = match[2] || '443';
-					console.log("IP:", proxyIP, "Port:", proxyPort);
-				}
-			}
-			console.log('ProxyIP:', proxyIP);
-			console.log('ProxyPort:', proxyPort);
-      CDNIP = env.cdnip || CDNIP;
-	  IP1 = env.ip1 || IP1;
-	  IP2 = env.ip2 || IP2;
-	  IP3 = env.ip3 || IP3;
-	  IP4 = env.ip4 || IP4;
-	  IP5 = env.ip5 || IP5;
-	  IP6 = env.ip6 || IP6;
-	  IP7 = env.ip7 || IP7;
-	  IP8 = env.ip8 || IP8;
-	  IP9 = env.ip9 || IP9;
-	  IP10 = env.ip10 || IP10;
-	  IP11 = env.ip11 || IP11;
-	  IP12 = env.ip12 || IP12;
-	  IP13 = env.ip13 || IP13;
-	  PT1 = env.pt1 || PT1;
-	  PT2 = env.pt2 || PT2;
-	  PT3 = env.pt3 || PT3;
-	  PT4 = env.pt4 || PT4;
-	  PT5 = env.pt5 || PT5;
-	  PT6 = env.pt6 || PT6;
-	  PT7 = env.pt7 || PT7;
-	  PT8 = env.pt8 || PT8;
-	  PT9 = env.pt9 || PT9;
-	  PT10 = env.pt10 || PT10;
-	  PT11 = env.pt11 || PT11;
-	  PT12 = env.pt12 || PT12;
-	  PT13 = env.pt13 || PT13;
-      const upgradeHeader = request.headers.get("Upgrade");
-      const url = new URL(request.url);
-      if (!upgradeHeader || upgradeHeader !== "websocket") {
-        const url = new URL(request.url);
-        switch (url.pathname) {
-          case `/${userID}`: {
-            const \u0076\u006c\u0065\u0073\u0073Config = get\u0076\u006c\u0065\u0073\u0073Config(userID, request.headers.get("Host"));
-            return new Response(`${\u0076\u006c\u0065\u0073\u0073Config}`, {
-              status: 200,
-              headers: {
-                "Content-Type": "text/html;charset=utf-8",
-              },
-            });
-          }
-		  case `/${userID}/ty`: {
-			const tyConfig = gettyConfig(userID, request.headers.get('Host'));
-			return new Response(`${tyConfig}`, {
-				status: 200,
-				headers: {
-					"Content-Type": "text/plain;charset=utf-8",
-				}
-			});
-		}
-		case `/${userID}/cl`: {
-			const clConfig = getclConfig(userID, request.headers.get('Host'));
-			return new Response(`${clConfig}`, {
-				status: 200,
-				headers: {
-					"Content-Type": "text/plain;charset=utf-8",
-				}
-			});
-		}
-		case `/${userID}/sb`: {
-			const sbConfig = getsbConfig(userID, request.headers.get('Host'));
-			return new Response(`${sbConfig}`, {
-				status: 200,
-				headers: {
-					"Content-Type": "application/json;charset=utf-8",
-				}
-			});
-		}
-		case `/${userID}/pty`: {
-			const ptyConfig = getptyConfig(userID, request.headers.get('Host'));
-			return new Response(`${ptyConfig}`, {
-				status: 200,
-				headers: {
-					"Content-Type": "text/plain;charset=utf-8",
-				}
-			});
-		}
-		case `/${userID}/pcl`: {
-			const pclConfig = getpclConfig(userID, request.headers.get('Host'));
-			return new Response(`${pclConfig}`, {
-				status: 200,
-				headers: {
-					"Content-Type": "text/plain;charset=utf-8",
-				}
-			});
-		}
-		case `/${userID}/psb`: {
-			const psbConfig = getpsbConfig(userID, request.headers.get('Host'));
-			return new Response(`${psbConfig}`, {
-				status: 200,
-				headers: {
-					"Content-Type": "application/json;charset=utf-8",
-				}
-			});
-		}
-          default:
-            // return new Response('Not found', { status: 404 });
-            // For any other path, reverse proxy to 'ramdom website' and return the original response, caching it in the process
-            if (cn_hostnames.includes('')) {
-            return new Response(JSON.stringify(request.cf, null, 4), {
-              status: 200,
-              headers: {
-                "Content-Type": "application/json;charset=utf-8",
-              },
-            });
-            }
-            const randomHostname = cn_hostnames[Math.floor(Math.random() * cn_hostnames.length)];
-            const newHeaders = new Headers(request.headers);
-            newHeaders.set("cf-connecting-ip", "1.2.3.4");
-            newHeaders.set("x-forwarded-for", "1.2.3.4");
-            newHeaders.set("x-real-ip", "1.2.3.4");
-            newHeaders.set("referer", "https://www.google.com/search?q=edtunnel");
-            // Use fetch to proxy the request to 15 different domains
-            const proxyUrl = "https://" + randomHostname + url.pathname + url.search;
-            let modifiedRequest = new Request(proxyUrl, {
-              method: request.method,
-              headers: newHeaders,
-              body: request.body,
-              redirect: "manual",
-            });
-            const proxyResponse = await fetch(modifiedRequest, { redirect: "manual" });
-            // Check for 302 or 301 redirect status and return an error response
-            if ([301, 302].includes(proxyResponse.status)) {
-              return new Response(`Redirects to ${randomHostname} are not allowed.`, {
-                status: 403,
-                statusText: "Forbidden",
-              });
-            }
-            // Return the response from the proxy server
-            return proxyResponse;
-        }
-      } else {
-			if(url.pathname.includes('/pyip='))
-			{
-				const tmp_ip=url.pathname.split("=")[1];
-				if(isValidIP(tmp_ip))
-				{
-					proxyIP=tmp_ip;
-					if (proxyIP.includes(']:')) {
-						let lastColonIndex = proxyIP.lastIndexOf(':');
-						proxyPort = proxyIP.slice(lastColonIndex + 1);
-						proxyIP = proxyIP.slice(0, lastColonIndex);	
-					} else if (!proxyIP.includes(']:') && !proxyIP.includes(']')) {
-						[proxyIP, proxyPort = '443'] = proxyIP.split(':');
-					} else {
-						proxyPort = '443';
-					}
-				}	
-			}
-        return await \u0076\u006c\u0065\u0073\u0073OverWSHandler(request);
-		}
-    } catch (err) {
-      /** @type {Error} */ let e = err;
-      return new Response(e.toString());
-    }
-  },
-};
-
-function isValidIP(ip) {
-    var reg = /^[\s\S]*$/;
-    return reg.test(ip);
-}
-
-/**
- *
- * @param {any} request
- */
-async function \u0076\u006c\u0065\u0073\u0073OverWSHandler(request) {
-  /** @type {any} */
-  // @ts-ignore
-  const webSocketPair = new WebSocketPair();
-  const [client, webSocket] = Object.values(webSocketPair);
-
-  webSocket.accept();
-
-  let address = "";
-  let portWithRandomLog = "";
-  const log = (/** @type {string} */ info, /** @type {string | undefined} */ event) => {
-    console.log(`[${address}:${portWithRandomLog}] ${info}`, event || "");
-  };
-  const earlyDataHeader = request.headers.get("sec-websocket-protocol") || "";
-
-  const readableWebSocketStream = makeReadableWebSocketStream(webSocket, earlyDataHeader, log);
-
-  /** @type {{ value: any | null }} */
-  let remoteSocketWapper = {
-    value: null,
-  };
-  let udpStreamWrite = null;
-  let isDns = false;
-
-  // ws --> remote
-  readableWebSocketStream
-    .pipeTo(
-      new WritableStream({
-        async write(chunk, controller) {
-          if (isDns && udpStreamWrite) {
-            return udpStreamWrite(chunk);
-          }
-          if (remoteSocketWapper.value) {
-            const writer = remoteSocketWapper.value.writable.getWriter();
-            await writer.write(chunk);
-            writer.releaseLock();
-            return;
-          }
-
-
-
-          const {
-            hasError,
-            message,
-            portRemote = 443,
-            addressRemote = "",
-            rawDataIndex,
-            cloudflareVersion = new Uint8Array([0, 0]),
-            isUDP,
-          } = await processcloudflareHeader(chunk, userID);
-          address = addressRemote;
-          portWithRandomLog = `${portRemote}--${Math.random()} ${isUDP ? "udp " : "tcp "} `;
-          if (hasError) {
-            // controller.error(message);
-            throw new Error(message); // cf seems has bug, controller.error will not end stream
-            // webSocket.close(1000, message);
-            return;
-          }
-          // if UDP but port not DNS port, close it
-          if (isUDP) {
-            if (portRemote === 53) {
-              isDns = true;
-            } else {
-              // controller.error('UDP proxy only enable for DNS which is port 53');
-              throw new Error("UDP proxy only enable for DNS which is port 53"); // cf seems has bug, controller.error will not end stream
-              return;
-            }
-          }
-          // ["version", "附加信息长度 N"]
-          const cloudflareResponseHeader = new Uint8Array([cloudflareVersion[0], 0]);
-          const rawClientData = chunk.slice(rawDataIndex);
-
-          // TODO: support udp here when cf runtime has udp support
-          if (isDns) {
-            const { write } = await handleUDPOutBound(webSocket, cloudflareResponseHeader, log);
-            udpStreamWrite = write;
-            udpStreamWrite(rawClientData);
-            return;
-          }
-          handleTCPOutBound(
-            remoteSocketWapper,
-            addressRemote,
-            portRemote,
-            rawClientData,
-            webSocket,
-            cloudflareResponseHeader,
-            log
-          );
-        },
-        close() {
-          log(`readableWebSocketStream is close`);
-        },
-        abort(reason) {
-          log(`readableWebSocketStream is abort`, JSON.stringify(reason));
-        },
-      })
-    )
-    .catch((err) => {
-      log("readableWebSocketStream pipeTo error", err);
-    });
-
-  return new Response(null, {
-    status: 101,
-    // @ts-ignore
-    webSocket: client,
-  });
-}
-
-/**
- * Checks if a given UUID is present in the API response.
- * @param {string} targetUuid The UUID to search for.
- * @returns {Promise<boolean>} A Promise that resolves to true if the UUID is present in the API response, false otherwise.
- */
-async function checkUuidInApiResponse(targetUuid) {
-  // Check if any of the environment variables are empty
-
-  try {
-    const apiResponse = await getApiResponse();
-    if (!apiResponse) {
-      return false;
-    }
-    const isUuidInResponse = apiResponse.users.some((user) => user.uuid === targetUuid);
-    return isUuidInResponse;
-  } catch (error) {
-    console.error("Error:", error);
-    return false;
-  }
-}
-
-async function getApiResponse() {
-	return { users: [] };
-  }
-/**
- * Handles outbound TCP connections.
- *
- * @param {any} remoteSocket
- * @param {string} addressRemote The remote address to connect to.
- * @param {number} portRemote The remote port to connect to.
- * @param {Uint8Array} rawClientData The raw client data to write.
- * @param {any} webSocket The WebSocket to pass the remote socket to.
- * @param {Uint8Array} cloudflareResponseHeader The cloudflare response header.
- * @param {function} log The logging function.
- * @returns {Promise<void>} The remote socket.
- */
-async function handleTCPOutBound(
-  remoteSocket,
-  addressRemote,
-  portRemote,
-  rawClientData,
-  webSocket,
-  cloudflareResponseHeader,
-  log
-) {
-  async function connectAndWrite(address, port) {
-    if (/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?).){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(address)) address = `${atob('d3d3Lg==')}${address}${atob('LnNzbGlwLmlv')}`;
-	/** @type {any} */
-    const tcpSocket = connect({
-      hostname: address,
-      port: port,
-    });
-    remoteSocket.value = tcpSocket;
-    log(`connected to ${address}:${port}`);
-    const writer = tcpSocket.writable.getWriter();
-    await writer.write(rawClientData); // first write, nomal is tls client hello
-    writer.releaseLock();
-    return tcpSocket;
-  }
-
-  // if the cf connect tcp socket have no incoming data, we retry to redirect ip
-  async function retry() {
-    const tcpSocket = await connectAndWrite(proxyIP || addressRemote, proxyPort || portRemote);
-    // no matter retry success or not, close websocket
-    tcpSocket.closed
-      .catch((error) => {
-        console.log("retry tcpSocket closed error", error);
-      })
-      .finally(() => {
-        safeCloseWebSocket(webSocket);
-      });
-    remoteSocketToWS(tcpSocket, webSocket, cloudflareResponseHeader, null, log);
-  }
-
-  const tcpSocket = await connectAndWrite(addressRemote, portRemote);
-
-  // when remoteSocket is ready, pass to websocket
-  // remote--> ws
-  remoteSocketToWS(tcpSocket, webSocket, cloudflareResponseHeader, retry, log);
-}
-
-/**
- *
- * @param {any} webSocketServer
- * @param {string} earlyDataHeader for ws 0rtt
- * @param {(info: string)=> void} log for ws 0rtt
- */
-function makeReadableWebSocketStream(webSocketServer, earlyDataHeader, log) {
-  let readableStreamCancel = false;
-  const stream = new ReadableStream({
-    start(controller) {
-      webSocketServer.addEventListener("message", (event) => {
-        if (readableStreamCancel) {
-          return;
-        }
-        const message = event.data;
-        controller.enqueue(message);
-      });
-
-      // The event means that the client closed the client -> server stream.
-      // However, the server -> client stream is still open until you call close() on the server side.
-      // The WebSocket protocol says that a separate close message must be sent in each direction to fully close the socket.
-      webSocketServer.addEventListener("close", () => {
-        // client send close, need close server
-        // if stream is cancel, skip controller.close
-        safeCloseWebSocket(webSocketServer);
-        if (readableStreamCancel) {
-          return;
-        }
-        controller.close();
-      });
-      webSocketServer.addEventListener("error", (err) => {
-        log("webSocketServer has error");
-        controller.error(err);
-      });
-      // for ws 0rtt
-      const { earlyData, error } = base64ToArrayBuffer(earlyDataHeader);
-      if (error) {
-        controller.error(error);
-      } else if (earlyData) {
-        controller.enqueue(earlyData);
-      }
-    },
-
-    pull(controller) {
-      // if ws can stop read if stream is full, we can implement backpressure
-      // https://streams.spec.whatwg.org/#example-rs-push-backpressure
-    },
-    cancel(reason) {
-      // 1. pipe WritableStream has error, this cancel will called, so ws handle server close into here
-      // 2. if readableStream is cancel, all controller.close/enqueue need skip,
-      // 3. but from testing controller.error still work even if readableStream is cancel
-      if (readableStreamCancel) {
-        return;
-      }
-      log(`ReadableStream was canceled, due to ${reason}`);
-      readableStreamCancel = true;
-      safeCloseWebSocket(webSocketServer);
-    },
-  });
-
-  return stream;
-}
-
-// https://xtls.github.io/development/protocols/cloudflare.html
-// https://github.com/zizifn/excalidraw-backup/blob/main/v2ray-protocol.excalidraw
-
-/**
- *
- * @param { ArrayBuffer} cloudflareBuffer
- * @param {string} userID
- * @returns
- */
-async function processcloudflareHeader(cloudflareBuffer, userID) {
-  if (cloudflareBuffer.byteLength < 24) {
-    return {
-      hasError: true,
-      message: "invalid data",
-    };
-  }
-  const version = new Uint8Array(cloudflareBuffer.slice(0, 1));
-  let isValidUser = false;
-  let isUDP = false;
-  const slicedBuffer = new Uint8Array(cloudflareBuffer.slice(1, 17));
-  const slicedBufferString = stringify(slicedBuffer);
-
-  const uuids = userID.includes(",") ? userID.split(",") : [userID];
-
-  const checkUuidInApi = await checkUuidInApiResponse(slicedBufferString);
-  isValidUser = uuids.some((userUuid) => checkUuidInApi || slicedBufferString === userUuid.trim());
-
-  console.log(`checkUuidInApi: ${await checkUuidInApiResponse(slicedBufferString)}, userID: ${slicedBufferString}`);
-
-  if (!isValidUser) {
-    return {
-      hasError: true,
-      message: "invalid user",
-    };
-  }
-
-  const optLength = new Uint8Array(cloudflareBuffer.slice(17, 18))[0];
-  //skip opt for now
-
-  const command = new Uint8Array(cloudflareBuffer.slice(18 + optLength, 18 + optLength + 1))[0];
-
-  // 0x01 TCP
-  // 0x02 UDP
-  // 0x03 MUX
-  if (command === 1) {
-  } else if (command === 2) {
-    isUDP = true;
-  } else {
-    return {
-      hasError: true,
-      message: `command ${command} is not support, command 01-tcp,02-udp,03-mux`,
-    };
-  }
-  const portIndex = 18 + optLength + 1;
-  const portBuffer = cloudflareBuffer.slice(portIndex, portIndex + 2);
-  // port is big-Endian in raw data etc 80 == 0x005d
-  const portRemote = new DataView(portBuffer).getUint16(0);
-
-  let addressIndex = portIndex + 2;
-  const addressBuffer = new Uint8Array(cloudflareBuffer.slice(addressIndex, addressIndex + 1));
-
-  // 1--> ipv4  addressLength =4
-  // 2--> domain name addressLength=addressBuffer[1]
-  // 3--> ipv6  addressLength =16
-  const addressType = addressBuffer[0];
-  let addressLength = 0;
-  let addressValueIndex = addressIndex + 1;
-  let addressValue = "";
-  switch (addressType) {
-    case 1:
-      addressLength = 4;
-      addressValue = new Uint8Array(cloudflareBuffer.slice(addressValueIndex, addressValueIndex + addressLength)).join(".");
-      break;
-    case 2:
-      addressLength = new Uint8Array(cloudflareBuffer.slice(addressValueIndex, addressValueIndex + 1))[0];
-      addressValueIndex += 1;
-      addressValue = new TextDecoder().decode(cloudflareBuffer.slice(addressValueIndex, addressValueIndex + addressLength));
-      break;
-    case 3:
-      addressLength = 16;
-      const dataView = new DataView(cloudflareBuffer.slice(addressValueIndex, addressValueIndex + addressLength));
-      // 2001:0db8:85a3:0000:0000:8a2e:0370:7334
-      const ipv6 = [];
-      for (let i = 0; i < 8; i++) {
-        ipv6.push(dataView.getUint16(i * 2).toString(16));
-      }
-      addressValue = ipv6.join(":");
-      // seems no need add [] for ipv6
-      break;
-    default:
-      return {
-        hasError: true,
-        message: `invild  addressType is ${addressType}`,
-      };
-  }
-  if (!addressValue) {
-    return {
-      hasError: true,
-      message: `addressValue is empty, addressType is ${addressType}`,
-    };
-  }
-
-  return {
-    hasError: false,
-    addressRemote: addressValue,
-    addressType,
-    portRemote,
-    rawDataIndex: addressValueIndex + addressLength,
-    cloudflareVersion: version,
-    isUDP,
-  };
-}
-
-/**
- *
- * @param {any} remoteSocket
- * @param {any} webSocket
- * @param {ArrayBuffer} cloudflareResponseHeader
- * @param {(() => Promise<void>) | null} retry
- * @param {*} log
- */
-async function remoteSocketToWS(remoteSocket, webSocket, cloudflareResponseHeader, retry, log) {
-  // remote--> ws
-  let remoteChunkCount = 0;
-  let chunks = [];
-  /** @type {ArrayBuffer | null} */
-  let cloudflareHeader = cloudflareResponseHeader;
-  let hasIncomingData = false; // check if remoteSocket has incoming data
-  await remoteSocket.readable
-    .pipeTo(
-      new WritableStream({
-        start() {},
-        /**
-         *
-         * @param {Uint8Array} chunk
-         * @param {*} controller
-         */
-        async write(chunk, controller) {
-          hasIncomingData = true;
-          // remoteChunkCount++;
-          if (webSocket.readyState !== WS_READY_STATE_OPEN) {
-            controller.error("webSocket.readyState is not open, maybe close");
-          }
-          if (cloudflareHeader) {
-            webSocket.send(await new Blob([cloudflareHeader, chunk]).arrayBuffer());
-            cloudflareHeader = null;
-          } else {
-            // seems no need rate limit this, CF seems fix this??..
-            // if (remoteChunkCount > 20000) {
-            // 	// cf one package is 4096 byte(4kb),  4096 * 20000 = 80M
-            // 	await delay(1);
-            // }
-            webSocket.send(chunk);
-          }
-        },
-        close() {
-          log(`remoteConnection!.readable is close with hasIncomingData is ${hasIncomingData}`);
-          // safeCloseWebSocket(webSocket); // no need server close websocket frist for some case will casue HTTP ERR_CONTENT_LENGTH_MISMATCH issue, client will send close event anyway.
-        },
-        abort(reason) {
-          console.error(`remoteConnection!.readable abort`, reason);
-        },
-      })
-    )
-    .catch((error) => {
-      console.error(`remoteSocketToWS has exception `, error.stack || error);
-      safeCloseWebSocket(webSocket);
-    });
-
-  // seems is cf connect socket have error,
-  // 1. Socket.closed will have error
-  // 2. Socket.readable will be close without any data coming
-  if (hasIncomingData === false && retry) {
-    log(`retry`);
-    retry();
-  }
-}
-
-/**
- *
- * @param {string} base64Str
- * @returns
- */
-function base64ToArrayBuffer(base64Str) {
-  if (!base64Str) {
-    return { error: null };
-  }
-  try {
-    // go use modified Base64 for URL rfc4648 which js atob not support
-    base64Str = base64Str.replace(/-/g, "+").replace(/_/g, "/");
-    const decode = atob(base64Str);
-    const arryBuffer = Uint8Array.from(decode, (c) => c.charCodeAt(0));
-    return { earlyData: arryBuffer.buffer, error: null };
-  } catch (error) {
-    return { error };
-  }
-}
-
-/**
- * This is not real UUID validation
- * @param {string} uuid
- */
-function isValidUUID(uuid) {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  return uuidRegex.test(uuid);
-}
-
-const WS_READY_STATE_OPEN = 1;
-const WS_READY_STATE_CLOSING = 2;
-/**
- * Normally, WebSocket will not has exceptions when close.
- * @param {any} socket
- */
-function safeCloseWebSocket(socket) {
-  try {
-    if (socket.readyState === WS_READY_STATE_OPEN || socket.readyState === WS_READY_STATE_CLOSING) {
-      socket.close();
-    }
-  } catch (error) {
-    console.error("safeCloseWebSocket error", error);
-  }
-}
-
-const byteToHex = [];
-for (let i = 0; i < 256; ++i) {
-  byteToHex.push((i + 256).toString(16).slice(1));
-}
-function unsafeStringify(arr, offset = 0) {
-  return (
-    byteToHex[arr[offset + 0]] +
-    byteToHex[arr[offset + 1]] +
-    byteToHex[arr[offset + 2]] +
-    byteToHex[arr[offset + 3]] +
-    "-" +
-    byteToHex[arr[offset + 4]] +
-    byteToHex[arr[offset + 5]] +
-    "-" +
-    byteToHex[arr[offset + 6]] +
-    byteToHex[arr[offset + 7]] +
-    "-" +
-    byteToHex[arr[offset + 8]] +
-    byteToHex[arr[offset + 9]] +
-    "-" +
-    byteToHex[arr[offset + 10]] +
-    byteToHex[arr[offset + 11]] +
-    byteToHex[arr[offset + 12]] +
-    byteToHex[arr[offset + 13]] +
-    byteToHex[arr[offset + 14]] +
-    byteToHex[arr[offset + 15]]
-  ).toLowerCase();
-}
-function stringify(arr, offset = 0) {
-  const uuid = unsafeStringify(arr, offset);
-  if (!isValidUUID(uuid)) {
-    throw TypeError("Stringified UUID is invalid");
-  }
-  return uuid;
-}
- 
-/**
- *
- * @param {any} webSocket
- * @param {ArrayBuffer} cloudflareResponseHeader
- * @param {(string)=> void} log
- */
-async function handleUDPOutBound(webSocket, cloudflareResponseHeader, log) {
-  let iscloudflareHeaderSent = false;
-  const transformStream = new TransformStream({
-    start(controller) {},
-    transform(chunk, controller) {
-      // udp message 2 byte is the the length of udp data
-      // TODO: this should have bug, beacsue maybe udp chunk can be in two websocket message
-      for (let index = 0; index < chunk.byteLength; ) {
-        const lengthBuffer = chunk.slice(index, index + 2);
-        const udpPakcetLength = new DataView(lengthBuffer).getUint16(0);
-        const udpData = new Uint8Array(chunk.slice(index + 2, index + 2 + udpPakcetLength));
-        index = index + 2 + udpPakcetLength;
-        controller.enqueue(udpData);
-      }
-    },
-    flush(controller) {},
-  });
-
-  // only handle dns udp for now
-  transformStream.readable
-    .pipeTo(
-      new WritableStream({
-        async write(chunk) {
-          const resp = await fetch(
-            dohURL, // dns server url
-            {
-              method: "POST",
-              headers: {
-                "content-type": "application/dns-message",
-              },
-              body: chunk,
-            }
-          );
-          const dnsQueryResult = await resp.arrayBuffer();
-          const udpSize = dnsQueryResult.byteLength;
-          // console.log([...new Uint8Array(dnsQueryResult)].map((x) => x.toString(16)));
-          const udpSizeBuffer = new Uint8Array([(udpSize >> 8) & 0xff, udpSize & 0xff]);
-          if (webSocket.readyState === WS_READY_STATE_OPEN) {
-            log(`doh success and dns message length is ${udpSize}`);
-            if (iscloudflareHeaderSent) {
-              webSocket.send(await new Blob([udpSizeBuffer, dnsQueryResult]).arrayBuffer());
-            } else {
-              webSocket.send(await new Blob([cloudflareResponseHeader, udpSizeBuffer, dnsQueryResult]).arrayBuffer());
-              iscloudflareHeaderSent = true;
-            }
-          }
-        },
-      })
-    )
- 
-    .catch((error) => {
-      log("dns udp has error" + error);
-    });
-
-  const writer = transformStream.writable.getWriter();
-
-  return {
-    /**
-     *
-     * @param {Uint8Array} chunk
-     */
-    write(chunk) {
-      writer.write(chunk);
-    },
-  };
-}
-
-/**
- *
- * @param {string} userID
- * @param {string | null} hostName
- * @returns {string}
- */
-function get\u0076\u006c\u0065\u0073\u0073Config(userID, hostName) {
-  const w\u0076\u006c\u0065\u0073\u0073ws = `\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${CDNIP}:8880?encryption=none&security=none&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#${hostName}`;
-  const p\u0076\u006c\u0065\u0073\u0073wstls = `\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${CDNIP}:8443?encryption=none&security=tls&type=ws&host=${hostName}&sni=${hostName}&fp=random&path=%2F%3Fed%3D2560#${hostName}`;
-  const note = `甬哥博客地址：https://ygkkk.blogspot.com\n甬哥YouTube频道：https://www.youtube.com/@ygkkk\n甬哥TG电报群组：https://t.me/ygkkktg\n甬哥TG电报频道：https://t.me/ygkkktgpd\n\nProxyIP全局运行中：${proxyIP}:${proxyPort}`;
-  const ty = `https://${hostName}/${userID}/ty`
-  const cl = `https://${hostName}/${userID}/cl`
-  const sb = `https://${hostName}/${userID}/sb`
-  const pty = `https://${hostName}/${userID}/pty`
-  const pcl = `https://${hostName}/${userID}/pcl`
-  const psb = `https://${hostName}/${userID}/psb`
-
-  const wk\u0076\u006c\u0065\u0073\u0073share = btoa(`\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP1}:${PT1}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V1_${IP1}_${PT1}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP2}:${PT2}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V2_${IP2}_${PT2}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP3}:${PT3}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V3_${IP3}_${PT3}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP4}:${PT4}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V4_${IP4}_${PT4}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP5}:${PT5}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V5_${IP5}_${PT5}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP6}:${PT6}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V6_${IP6}_${PT6}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP7}:${PT7}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V7_${IP7}_${PT7}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP8}:${PT8}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V8_${IP8}_${PT8}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP9}:${PT9}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V9_${IP9}_${PT9}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP10}:${PT10}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V10_${IP10}_${PT10}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP11}:${PT11}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V11_${IP11}_${PT11}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP12}:${PT12}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V12_${IP12}_${PT12}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP13}:${PT13}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V13_${IP13}_${PT13}`);
-
-
-  const pg\u0076\u006c\u0065\u0073\u0073share = btoa(`\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP8}:${PT8}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V8_${IP8}_${PT8}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP9}:${PT9}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V9_${IP9}_${PT9}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP10}:${PT10}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V10_${IP10}_${PT10}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP11}:${PT11}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V11_${IP11}_${PT11}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP12}:${PT12}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V12_${IP12}_${PT12}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP13}:${PT13}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V13_${IP13}_${PT13}`);	
-
-	
-  const noteshow = note.replace(/\n/g, '<br>');
-  const displayHtml = `
+ProxyIP\u5168\u5C40\u8FD0\u884C\u4E2D\uFF1A${C}:${X}`,F=`https://${e}/${t}/ty`,r=`https://${e}/${t}/cl`,s=`https://${e}/${t}/sb`,n=`https://${e}/${t}/pty`,o=`https://${e}/${t}/pcl`,d=`https://${e}/${t}/psb`,v=btoa(`vless://${t}@${A}:${U}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V1_${A}_${U}
+vless://${t}@${T}:${E}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V2_${T}_${E}
+vless://${t}@${S}:${L}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V3_${S}_${L}
+vless://${t}@${P}:${W}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V4_${P}_${W}
+vless://${t}@${H}:${j}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V5_${H}_${j}
+vless://${t}@${R}:${O}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V6_${R}_${O}
+vless://${t}@${z}:${G}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V7_${z}_${G}
+vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
+vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
+vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
+vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
+vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`),a=btoa(`vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
+vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
+vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
+vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
+vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`),B=m.replace(/\n/g,"<br>"),J=`
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"><\/script>
 <style>
 .limited-width {
     max-width: 200px;
@@ -901,105 +44,103 @@ function copyToClipboard(text) {
   input.select();
   document.execCommand('Copy');
   document.body.removeChild(input);
-  alert('已复制到剪贴板');
+  alert('\u5DF2\u590D\u5236\u5230\u526A\u8D34\u677F');
 }
-</script>
-`;
-if (hostName.includes("workers.dev")) {
-return `
+<\/script>
+`;return e.includes("workers.dev")?`
 <br>
 <br>
-${displayHtml}
+${J}
 <body>
 <div class="container">
     <div class="row">
         <div class="col-md-12">
-            <h1>Cloudflare-workers/pages-\u0076\u006c\u0065\u0073\u0073代理脚本 V25.5.4</h1>
+            <h1>Cloudflare-workers/pages-vless\u4EE3\u7406\u811A\u672C V25.5.4</h1>
 	    <hr>
-            <p>${noteshow}</p>
+            <p>${B}</p>
             <hr>
 	    <hr>
 	    <hr>
             <br>
             <br>
-            <h3>1：CF-workers-\u0076\u006c\u0065\u0073\u0073+ws节点</h3>
+            <h3>1\uFF1ACF-workers-vless+ws\u8282\u70B9</h3>
 			<table class="table">
 				<thead>
 					<tr>
-						<th>节点特色：</th>
-						<th>单节点链接如下：</th>
+						<th>\u8282\u70B9\u7279\u8272\uFF1A</th>
+						<th>\u5355\u8282\u70B9\u94FE\u63A5\u5982\u4E0B\uFF1A</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<td class="limited-width">关闭了TLS加密，无视域名阻断</td>
-						<td class="limited-width">${w\u0076\u006c\u0065\u0073\u0073ws}</td>
-						<td><button class="btn btn-primary" onclick="copyToClipboard('${w\u0076\u006c\u0065\u0073\u0073ws}')">点击复制链接</button></td>
+						<td class="limited-width">\u5173\u95ED\u4E86TLS\u52A0\u5BC6\uFF0C\u65E0\u89C6\u57DF\u540D\u963B\u65AD</td>
+						<td class="limited-width">${V}</td>
+						<td><button class="btn btn-primary" onclick="copyToClipboard('${V}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 					</tr>
 				</tbody>
 			</table>
-            <h5>客户端参数如下：</h5>
+            <h5>\u5BA2\u6237\u7AEF\u53C2\u6570\u5982\u4E0B\uFF1A</h5>
             <ul>
-                <li>客户端地址(address)：自定义的域名 或者 优选域名 或者 优选IP 或者 反代IP</li>
-                <li>端口(port)：7个http端口可任意选择(80、8080、8880、2052、2082、2086、2095)，或反代IP对应端口</li>
-                <li>用户ID(uuid)：${userID}</li>
-                <li>传输协议(network)：ws 或者 websocket</li>
-                <li>伪装域名(host)：${hostName}</li>
-                <li>路径(path)：/?ed=2560</li>
-		<li>传输安全(TLS)：关闭</li>
+                <li>\u5BA2\u6237\u7AEF\u5730\u5740(address)\uFF1A\u81EA\u5B9A\u4E49\u7684\u57DF\u540D \u6216\u8005 \u4F18\u9009\u57DF\u540D \u6216\u8005 \u4F18\u9009IP \u6216\u8005 \u53CD\u4EE3IP</li>
+                <li>\u7AEF\u53E3(port)\uFF1A7\u4E2Ahttp\u7AEF\u53E3\u53EF\u4EFB\u610F\u9009\u62E9(80\u30018080\u30018880\u30012052\u30012082\u30012086\u30012095)\uFF0C\u6216\u53CD\u4EE3IP\u5BF9\u5E94\u7AEF\u53E3</li>
+                <li>\u7528\u6237ID(uuid)\uFF1A${t}</li>
+                <li>\u4F20\u8F93\u534F\u8BAE(network)\uFF1Aws \u6216\u8005 websocket</li>
+                <li>\u4F2A\u88C5\u57DF\u540D(host)\uFF1A${e}</li>
+                <li>\u8DEF\u5F84(path)\uFF1A/?ed=2560</li>
+		<li>\u4F20\u8F93\u5B89\u5168(TLS)\uFF1A\u5173\u95ED</li>
             </ul>
             <hr>
 			<hr>
 			<hr>
             <br>
             <br>
-            <h3>2：CF-workers-\u0076\u006c\u0065\u0073\u0073+ws+tls节点</h3>
+            <h3>2\uFF1ACF-workers-vless+ws+tls\u8282\u70B9</h3>
 			<table class="table">
 				<thead>
 					<tr>
-						<th>节点特色：</th>
-						<th>单节点链接如下：</th>
+						<th>\u8282\u70B9\u7279\u8272\uFF1A</th>
+						<th>\u5355\u8282\u70B9\u94FE\u63A5\u5982\u4E0B\uFF1A</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<td class="limited-width">启用了TLS加密，<br>如果客户端支持分片(Fragment)功能，建议开启，防止域名阻断</td>
-						<td class="limited-width">${p\u0076\u006c\u0065\u0073\u0073wstls}</td>	
-						<td><button class="btn btn-primary" onclick="copyToClipboard('${p\u0076\u006c\u0065\u0073\u0073wstls}')">点击复制链接</button></td>
+						<td class="limited-width">\u542F\u7528\u4E86TLS\u52A0\u5BC6\uFF0C<br>\u5982\u679C\u5BA2\u6237\u7AEF\u652F\u6301\u5206\u7247(Fragment)\u529F\u80FD\uFF0C\u5EFA\u8BAE\u5F00\u542F\uFF0C\u9632\u6B62\u57DF\u540D\u963B\u65AD</td>
+						<td class="limited-width">${u}</td>	
+						<td><button class="btn btn-primary" onclick="copyToClipboard('${u}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 					</tr>
 				</tbody>
 			</table>
-            <h5>客户端参数如下：</h5>
+            <h5>\u5BA2\u6237\u7AEF\u53C2\u6570\u5982\u4E0B\uFF1A</h5>
             <ul>
-                <li>客户端地址(address)：自定义的域名 或者 优选域名 或者 优选IP 或者 反代IP</li>
-                <li>端口(port)：6个https端口可任意选择(443、8443、2053、2083、2087、2096)，或反代IP对应端口</li>
-                <li>用户ID(uuid)：${userID}</li>
-                <li>传输协议(network)：ws 或者 websocket</li>
-                <li>伪装域名(host)：${hostName}</li>
-                <li>路径(path)：/?ed=2560</li>
-                <li>传输安全(TLS)：开启</li>
-                <li>跳过证书验证(allowlnsecure)：false</li>
+                <li>\u5BA2\u6237\u7AEF\u5730\u5740(address)\uFF1A\u81EA\u5B9A\u4E49\u7684\u57DF\u540D \u6216\u8005 \u4F18\u9009\u57DF\u540D \u6216\u8005 \u4F18\u9009IP \u6216\u8005 \u53CD\u4EE3IP</li>
+                <li>\u7AEF\u53E3(port)\uFF1A6\u4E2Ahttps\u7AEF\u53E3\u53EF\u4EFB\u610F\u9009\u62E9(443\u30018443\u30012053\u30012083\u30012087\u30012096)\uFF0C\u6216\u53CD\u4EE3IP\u5BF9\u5E94\u7AEF\u53E3</li>
+                <li>\u7528\u6237ID(uuid)\uFF1A${t}</li>
+                <li>\u4F20\u8F93\u534F\u8BAE(network)\uFF1Aws \u6216\u8005 websocket</li>
+                <li>\u4F2A\u88C5\u57DF\u540D(host)\uFF1A${e}</li>
+                <li>\u8DEF\u5F84(path)\uFF1A/?ed=2560</li>
+                <li>\u4F20\u8F93\u5B89\u5168(TLS)\uFF1A\u5F00\u542F</li>
+                <li>\u8DF3\u8FC7\u8BC1\u4E66\u9A8C\u8BC1(allowlnsecure)\uFF1Afalse</li>
 			</ul>
 			<hr>
 			<hr>
 			<hr>
 			<br>	
 			<br>
-			<h3>3：聚合通用、Clash-meta、Sing-box订阅链接如下：</h3>
+			<h3>3\uFF1A\u805A\u5408\u901A\u7528\u3001Clash-meta\u3001Sing-box\u8BA2\u9605\u94FE\u63A5\u5982\u4E0B\uFF1A</h3>
 			<hr>
-			<p>注意：<br>1、默认每个订阅链接包含TLS+非TLS共13个端口节点<br>2、当前workers域名作为订阅链接，需通过代理进行订阅更新<br>3、如使用的客户端不支持分片功能，则TLS节点不可用</p>
+			<p>\u6CE8\u610F\uFF1A<br>1\u3001\u9ED8\u8BA4\u6BCF\u4E2A\u8BA2\u9605\u94FE\u63A5\u5305\u542BTLS+\u975ETLS\u517113\u4E2A\u7AEF\u53E3\u8282\u70B9<br>2\u3001\u5F53\u524Dworkers\u57DF\u540D\u4F5C\u4E3A\u8BA2\u9605\u94FE\u63A5\uFF0C\u9700\u901A\u8FC7\u4EE3\u7406\u8FDB\u884C\u8BA2\u9605\u66F4\u65B0<br>3\u3001\u5982\u4F7F\u7528\u7684\u5BA2\u6237\u7AEF\u4E0D\u652F\u6301\u5206\u7247\u529F\u80FD\uFF0C\u5219TLS\u8282\u70B9\u4E0D\u53EF\u7528</p>
 			<hr>
 
 
 			<table class="table">
 					<thead>
 						<tr>
-							<th>聚合通用分享链接 (可直接导入客户端)：</th>
+							<th>\u805A\u5408\u901A\u7528\u5206\u4EAB\u94FE\u63A5 (\u53EF\u76F4\u63A5\u5BFC\u5165\u5BA2\u6237\u7AEF)\uFF1A</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${wk\u0076\u006c\u0065\u0073\u0073share}')">点击复制链接</button></td>
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${v}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -1009,13 +150,13 @@ ${displayHtml}
 			<table class="table">
 					<thead>
 						<tr>
-							<th>聚合通用订阅链接：</th>
+							<th>\u805A\u5408\u901A\u7528\u8BA2\u9605\u94FE\u63A5\uFF1A</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${ty}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${ty}')">点击复制链接</button></td>
+							<td class="limited-width">${F}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${F}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>	
@@ -1023,13 +164,13 @@ ${displayHtml}
 				<table class="table">
 						<thead>
 							<tr>
-								<th>Clash-meta订阅链接：</th>
+								<th>Clash-meta\u8BA2\u9605\u94FE\u63A5\uFF1A</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td class="limited-width">${cl}</td>	
-								<td><button class="btn btn-primary" onclick="copyToClipboard('${cl}')">点击复制链接</button></td>
+								<td class="limited-width">${r}</td>	
+								<td><button class="btn btn-primary" onclick="copyToClipboard('${r}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 							</tr>
 						</tbody>
 					</table>
@@ -1037,13 +178,13 @@ ${displayHtml}
 					<table class="table">
 					<thead>
 						<tr>
-							<th>Sing-box订阅链接：</th>
+							<th>Sing-box\u8BA2\u9605\u94FE\u63A5\uFF1A</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${sb}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${sb}')">点击复制链接</button></td>
+							<td class="limited-width">${s}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${s}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -1053,71 +194,69 @@ ${displayHtml}
     </div>
 </div>
 </body>
-`;
-  } else {
-    return `
+`:`
 <br>
 <br>
-${displayHtml}
+${J}
 <body>
 <div class="container">
     <div class="row">
         <div class="col-md-12">
-            <h1>Cloudflare-workers/pages-\u0076\u006c\u0065\u0073\u0073代理脚本 V25.5.4</h1>
+            <h1>Cloudflare-workers/pages-vless\u4EE3\u7406\u811A\u672C V25.5.4</h1>
 			<hr>
-            <p>${noteshow}</p>
+            <p>${B}</p>
             <hr>
 			<hr>
 			<hr>
             <br>
             <br>
-            <h3>1：CF-pages/workers/自定义域-\u0076\u006c\u0065\u0073\u0073+ws+tls节点</h3>
+            <h3>1\uFF1ACF-pages/workers/\u81EA\u5B9A\u4E49\u57DF-vless+ws+tls\u8282\u70B9</h3>
 			<table class="table">
 				<thead>
 					<tr>
-						<th>节点特色：</th>
-						<th>单节点链接如下：</th>
+						<th>\u8282\u70B9\u7279\u8272\uFF1A</th>
+						<th>\u5355\u8282\u70B9\u94FE\u63A5\u5982\u4E0B\uFF1A</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<td class="limited-width">启用了TLS加密，<br>如果客户端支持分片(Fragment)功能，可开启，防止域名阻断</td>
-						<td class="limited-width">${p\u0076\u006c\u0065\u0073\u0073wstls}</td>
-						<td><button class="btn btn-primary" onclick="copyToClipboard('${p\u0076\u006c\u0065\u0073\u0073wstls}')">点击复制链接</button></td>
+						<td class="limited-width">\u542F\u7528\u4E86TLS\u52A0\u5BC6\uFF0C<br>\u5982\u679C\u5BA2\u6237\u7AEF\u652F\u6301\u5206\u7247(Fragment)\u529F\u80FD\uFF0C\u53EF\u5F00\u542F\uFF0C\u9632\u6B62\u57DF\u540D\u963B\u65AD</td>
+						<td class="limited-width">${u}</td>
+						<td><button class="btn btn-primary" onclick="copyToClipboard('${u}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 					</tr>
 				</tbody>
 			</table>
-            <h5>客户端参数如下：</h5>
+            <h5>\u5BA2\u6237\u7AEF\u53C2\u6570\u5982\u4E0B\uFF1A</h5>
             <ul>
-                <li>客户端地址(address)：自定义的域名 或者 优选域名 或者 优选IP 或者 反代IP</li>
-                <li>端口(port)：6个https端口可任意选择(443、8443、2053、2083、2087、2096)，或反代IP对应端口</li>
-                <li>用户ID(uuid)：${userID}</li>
-                <li>传输协议(network)：ws 或者 websocket</li>
-                <li>伪装域名(host)：${hostName}</li>
-                <li>路径(path)：/?ed=2560</li>
-                <li>传输安全(TLS)：开启</li>
-                <li>跳过证书验证(allowlnsecure)：false</li>
+                <li>\u5BA2\u6237\u7AEF\u5730\u5740(address)\uFF1A\u81EA\u5B9A\u4E49\u7684\u57DF\u540D \u6216\u8005 \u4F18\u9009\u57DF\u540D \u6216\u8005 \u4F18\u9009IP \u6216\u8005 \u53CD\u4EE3IP</li>
+                <li>\u7AEF\u53E3(port)\uFF1A6\u4E2Ahttps\u7AEF\u53E3\u53EF\u4EFB\u610F\u9009\u62E9(443\u30018443\u30012053\u30012083\u30012087\u30012096)\uFF0C\u6216\u53CD\u4EE3IP\u5BF9\u5E94\u7AEF\u53E3</li>
+                <li>\u7528\u6237ID(uuid)\uFF1A${t}</li>
+                <li>\u4F20\u8F93\u534F\u8BAE(network)\uFF1Aws \u6216\u8005 websocket</li>
+                <li>\u4F2A\u88C5\u57DF\u540D(host)\uFF1A${e}</li>
+                <li>\u8DEF\u5F84(path)\uFF1A/?ed=2560</li>
+                <li>\u4F20\u8F93\u5B89\u5168(TLS)\uFF1A\u5F00\u542F</li>
+                <li>\u8DF3\u8FC7\u8BC1\u4E66\u9A8C\u8BC1(allowlnsecure)\uFF1Afalse</li>
 			</ul>
             <hr>
 			<hr>
 			<hr>
             <br>
             <br>
-			<h3>2：聚合通用、Clash-meta、Sing-box订阅链接如下：</h3>
+			<h3>2\uFF1A\u805A\u5408\u901A\u7528\u3001Clash-meta\u3001Sing-box\u8BA2\u9605\u94FE\u63A5\u5982\u4E0B\uFF1A</h3>
 			<hr>
-			<p>注意：以下订阅链接仅6个TLS端口节点</p>
+			<p>\u6CE8\u610F\uFF1A\u4EE5\u4E0B\u8BA2\u9605\u94FE\u63A5\u4EC56\u4E2ATLS\u7AEF\u53E3\u8282\u70B9</p>
 			<hr>
 
 
 			<table class="table">
 					<thead>
 						<tr>
-							<th>聚合通用分享链接 (可直接导入客户端)：</th>
+							<th>\u805A\u5408\u901A\u7528\u5206\u4EAB\u94FE\u63A5 (\u53EF\u76F4\u63A5\u5BFC\u5165\u5BA2\u6237\u7AEF)\uFF1A</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${pg\u0076\u006c\u0065\u0073\u0073share}')">点击复制链接</button></td>
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${a}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -1127,13 +266,13 @@ ${displayHtml}
 			<table class="table">
 					<thead>
 						<tr>
-							<th>聚合通用订阅链接：</th>
+							<th>\u805A\u5408\u901A\u7528\u8BA2\u9605\u94FE\u63A5\uFF1A</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${pty}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${pty}')">点击复制链接</button></td>
+							<td class="limited-width">${n}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${n}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>	
@@ -1141,13 +280,13 @@ ${displayHtml}
 				<table class="table">
 						<thead>
 							<tr>
-								<th>Clash-meta订阅链接：</th>
+								<th>Clash-meta\u8BA2\u9605\u94FE\u63A5\uFF1A</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td class="limited-width">${pcl}</td>	
-								<td><button class="btn btn-primary" onclick="copyToClipboard('${pcl}')">点击复制链接</button></td>
+								<td class="limited-width">${o}</td>	
+								<td><button class="btn btn-primary" onclick="copyToClipboard('${o}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 							</tr>
 						</tbody>
 					</table>
@@ -1155,13 +294,13 @@ ${displayHtml}
 					<table class="table">
 					<thead>
 						<tr>
-							<th>Sing-box订阅链接：</th>
+							<th>Sing-box\u8BA2\u9605\u94FE\u63A5\uFF1A</th>
 						</tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${psb}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${psb}')">点击复制链接</button></td>
+							<td class="limited-width">${d}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${d}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -1171,17 +310,19 @@ ${displayHtml}
     </div>
 </div>
 </body>
-`;
-  }
-}
-
-function gettyConfig(userID, hostName) {
-	const \u0076\u006c\u0065\u0073\u0073share = btoa(`\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP1}:${PT1}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V1_${IP1}_${PT1}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP2}:${PT2}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V2_${IP2}_${PT2}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP3}:${PT3}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V3_${IP3}_${PT3}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP4}:${PT4}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V4_${IP4}_${PT4}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP5}:${PT5}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V5_${IP5}_${PT5}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP6}:${PT6}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V6_${IP6}_${PT6}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP7}:${PT7}?encryption=none&security=none&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V7_${IP7}_${PT7}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP8}:${PT8}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V8_${IP8}_${PT8}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP9}:${PT9}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V9_${IP9}_${PT9}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP10}:${PT10}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V10_${IP10}_${PT10}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP11}:${PT11}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V11_${IP11}_${PT11}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP12}:${PT12}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V12_${IP12}_${PT12}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP13}:${PT13}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V13_${IP13}_${PT13}`);
-		return `${\u0076\u006c\u0065\u0073\u0073share}`
-	}
-
-function getclConfig(userID, hostName) {
-return `
+`}function Ce(t,e){return`${btoa(`vless://${t}@${A}:${U}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V1_${A}_${U}
+vless://${t}@${T}:${E}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V2_${T}_${E}
+vless://${t}@${S}:${L}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V3_${S}_${L}
+vless://${t}@${P}:${W}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V4_${P}_${W}
+vless://${t}@${H}:${j}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V5_${H}_${j}
+vless://${t}@${R}:${O}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V6_${R}_${O}
+vless://${t}@${z}:${G}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V7_${z}_${G}
+vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
+vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
+vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
+vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
+vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`)}`}function Ve(t,e){return`
 port: 7890
 allow-lan: true
 mode: rule
@@ -1211,250 +352,246 @@ dns:
       - 240.0.0.0/4
 
 proxies:
-- name: CF_V1_${IP1}_${PT1}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP1.replace(/[\[\]]/g, '')}
-  port: ${PT1}
-  uuid: ${userID}
+- name: CF_V1_${A}_${U}
+  type: vless
+  server: ${A.replace(/[\[\]]/g,"")}
+  port: ${U}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V2_${IP2}_${PT2}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP2.replace(/[\[\]]/g, '')}
-  port: ${PT2}
-  uuid: ${userID}
+- name: CF_V2_${T}_${E}
+  type: vless
+  server: ${T.replace(/[\[\]]/g,"")}
+  port: ${E}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V3_${IP3}_${PT3}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP3.replace(/[\[\]]/g, '')}
-  port: ${PT3}
-  uuid: ${userID}
+- name: CF_V3_${S}_${L}
+  type: vless
+  server: ${S.replace(/[\[\]]/g,"")}
+  port: ${L}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V4_${IP4}_${PT4}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP4.replace(/[\[\]]/g, '')}
-  port: ${PT4}
-  uuid: ${userID}
+- name: CF_V4_${P}_${W}
+  type: vless
+  server: ${P.replace(/[\[\]]/g,"")}
+  port: ${W}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V5_${IP5}_${PT5}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP5.replace(/[\[\]]/g, '')}
-  port: ${PT5}
-  uuid: ${userID}
+- name: CF_V5_${H}_${j}
+  type: vless
+  server: ${H.replace(/[\[\]]/g,"")}
+  port: ${j}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V6_${IP6}_${PT6}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP6.replace(/[\[\]]/g, '')}
-  port: ${PT6}
-  uuid: ${userID}
+- name: CF_V6_${R}_${O}
+  type: vless
+  server: ${R.replace(/[\[\]]/g,"")}
+  port: ${O}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V7_${IP7}_${PT7}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP7.replace(/[\[\]]/g, '')}
-  port: ${PT7}
-  uuid: ${userID}
+- name: CF_V7_${z}_${G}
+  type: vless
+  server: ${z.replace(/[\[\]]/g,"")}
+  port: ${G}
+  uuid: ${t}
   udp: false
   tls: false
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V8_${IP8}_${PT8}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP8.replace(/[\[\]]/g, '')}
-  port: ${PT8}
-  uuid: ${userID}
+- name: CF_V8_${i}_${y}
+  type: vless
+  server: ${i.replace(/[\[\]]/g,"")}
+  port: ${y}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V9_${IP9}_${PT9}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP9.replace(/[\[\]]/g, '')}
-  port: ${PT9}
-  uuid: ${userID}
+- name: CF_V9_${c}_${h}
+  type: vless
+  server: ${c.replace(/[\[\]]/g,"")}
+  port: ${h}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V10_${IP10}_${PT10}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP10.replace(/[\[\]]/g, '')}
-  port: ${PT10}
-  uuid: ${userID}
+- name: CF_V10_${l}_${b}
+  type: vless
+  server: ${l.replace(/[\[\]]/g,"")}
+  port: ${b}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V11_${IP11}_${PT11}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP11.replace(/[\[\]]/g, '')}
-  port: ${PT11}
-  uuid: ${userID}
+- name: CF_V11_${p}_${f}
+  type: vless
+  server: ${p.replace(/[\[\]]/g,"")}
+  port: ${f}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V12_${IP12}_${PT12}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP12.replace(/[\[\]]/g, '')}
-  port: ${PT12}
-  uuid: ${userID}
+- name: CF_V12_${$}_${w}
+  type: vless
+  server: ${$.replace(/[\[\]]/g,"")}
+  port: ${w}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V13_${IP13}_${PT13}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP13.replace(/[\[\]]/g, '')}
-  port: ${PT13}
-  uuid: ${userID}
+- name: CF_V13_${_}_${g}
+  type: vless
+  server: ${_.replace(/[\[\]]/g,"")}
+  port: ${g}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
 proxy-groups:
-- name: 负载均衡
+- name: \u8D1F\u8F7D\u5747\u8861
   type: load-balance
   url: http://www.gstatic.com/generate_204
   interval: 300
   proxies:
-    - CF_V1_${IP1}_${PT1}
-    - CF_V2_${IP2}_${PT2}
-    - CF_V3_${IP3}_${PT3}
-    - CF_V4_${IP4}_${PT4}
-    - CF_V5_${IP5}_${PT5}
-    - CF_V6_${IP6}_${PT6}
-    - CF_V7_${IP7}_${PT7}
-    - CF_V8_${IP8}_${PT8}
-    - CF_V9_${IP9}_${PT9}
-    - CF_V10_${IP10}_${PT10}
-    - CF_V11_${IP11}_${PT11}
-    - CF_V12_${IP12}_${PT12}
-    - CF_V13_${IP13}_${PT13}
+    - CF_V1_${A}_${U}
+    - CF_V2_${T}_${E}
+    - CF_V3_${S}_${L}
+    - CF_V4_${P}_${W}
+    - CF_V5_${H}_${j}
+    - CF_V6_${R}_${O}
+    - CF_V7_${z}_${G}
+    - CF_V8_${i}_${y}
+    - CF_V9_${c}_${h}
+    - CF_V10_${l}_${b}
+    - CF_V11_${p}_${f}
+    - CF_V12_${$}_${w}
+    - CF_V13_${_}_${g}
 
-- name: 自动选择
+- name: \u81EA\u52A8\u9009\u62E9
   type: url-test
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-    - CF_V1_${IP1}_${PT1}
-    - CF_V2_${IP2}_${PT2}
-    - CF_V3_${IP3}_${PT3}
-    - CF_V4_${IP4}_${PT4}
-    - CF_V5_${IP5}_${PT5}
-    - CF_V6_${IP6}_${PT6}
-    - CF_V7_${IP7}_${PT7}
-    - CF_V8_${IP8}_${PT8}
-    - CF_V9_${IP9}_${PT9}
-    - CF_V10_${IP10}_${PT10}
-    - CF_V11_${IP11}_${PT11}
-    - CF_V12_${IP12}_${PT12}
-    - CF_V13_${IP13}_${PT13}
+    - CF_V1_${A}_${U}
+    - CF_V2_${T}_${E}
+    - CF_V3_${S}_${L}
+    - CF_V4_${P}_${W}
+    - CF_V5_${H}_${j}
+    - CF_V6_${R}_${O}
+    - CF_V7_${z}_${G}
+    - CF_V8_${i}_${y}
+    - CF_V9_${c}_${h}
+    - CF_V10_${l}_${b}
+    - CF_V11_${p}_${f}
+    - CF_V12_${$}_${w}
+    - CF_V13_${_}_${g}
 
-- name: 🌍选择代理
+- name: \u{1F30D}\u9009\u62E9\u4EE3\u7406
   type: select
   proxies:
-    - 负载均衡
-    - 自动选择
+    - \u8D1F\u8F7D\u5747\u8861
+    - \u81EA\u52A8\u9009\u62E9
     - DIRECT
-    - CF_V1_${IP1}_${PT1}
-    - CF_V2_${IP2}_${PT2}
-    - CF_V3_${IP3}_${PT3}
-    - CF_V4_${IP4}_${PT4}
-    - CF_V5_${IP5}_${PT5}
-    - CF_V6_${IP6}_${PT6}
-    - CF_V7_${IP7}_${PT7}
-    - CF_V8_${IP8}_${PT8}
-    - CF_V9_${IP9}_${PT9}
-    - CF_V10_${IP10}_${PT10}
-    - CF_V11_${IP11}_${PT11}
-    - CF_V12_${IP12}_${PT12}
-    - CF_V13_${IP13}_${PT13}
+    - CF_V1_${A}_${U}
+    - CF_V2_${T}_${E}
+    - CF_V3_${S}_${L}
+    - CF_V4_${P}_${W}
+    - CF_V5_${H}_${j}
+    - CF_V6_${R}_${O}
+    - CF_V7_${z}_${G}
+    - CF_V8_${i}_${y}
+    - CF_V9_${c}_${h}
+    - CF_V10_${l}_${b}
+    - CF_V11_${p}_${f}
+    - CF_V12_${$}_${w}
+    - CF_V13_${_}_${g}
 
 rules:
   - GEOIP,LAN,DIRECT
   - GEOIP,CN,DIRECT
-  - MATCH,🌍选择代理`
-}
-	
-function getsbConfig(userID, hostName) {
-return `{
+  - MATCH,\u{1F30D}\u9009\u62E9\u4EE3\u7406`}function me(t,e){return`{
 	  "log": {
 		"disabled": false,
 		"level": "info",
@@ -1553,147 +690,147 @@ return `{
 		  "default": "auto",
 		  "outbounds": [
 			"auto",
-			"CF_V1_${IP1}_${PT1}",
-			"CF_V2_${IP2}_${PT2}",
-			"CF_V3_${IP3}_${PT3}",
-			"CF_V4_${IP4}_${PT4}",
-			"CF_V5_${IP5}_${PT5}",
-			"CF_V6_${IP6}_${PT6}",
-			"CF_V7_${IP7}_${PT7}",
-			"CF_V8_${IP8}_${PT8}",
-			"CF_V9_${IP9}_${PT9}",
-			"CF_V10_${IP10}_${PT10}",
-			"CF_V11_${IP11}_${PT11}",
-			"CF_V12_${IP12}_${PT12}",
-			"CF_V13_${IP13}_${PT13}"
+			"CF_V1_${A}_${U}",
+			"CF_V2_${T}_${E}",
+			"CF_V3_${S}_${L}",
+			"CF_V4_${P}_${W}",
+			"CF_V5_${H}_${j}",
+			"CF_V6_${R}_${O}",
+			"CF_V7_${z}_${G}",
+			"CF_V8_${i}_${y}",
+			"CF_V9_${c}_${h}",
+			"CF_V10_${l}_${b}",
+			"CF_V11_${p}_${f}",
+			"CF_V12_${$}_${w}",
+			"CF_V13_${_}_${g}"
 		  ]
 		},
 		{
-		  "server": "${IP1}",
-		  "server_port": ${PT1},
-		  "tag": "CF_V1_${IP1}_${PT1}",
+		  "server": "${A}",
+		  "server_port": ${U},
+		  "tag": "CF_V1_${A}_${U}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP2}",
-		  "server_port": ${PT2},
-		  "tag": "CF_V2_${IP2}_${PT2}",
+		  "server": "${T}",
+		  "server_port": ${E},
+		  "tag": "CF_V2_${T}_${E}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP3}",
-		  "server_port": ${PT3},
-		  "tag": "CF_V3_${IP3}_${PT3}",
+		  "server": "${S}",
+		  "server_port": ${L},
+		  "tag": "CF_V3_${S}_${L}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP4}",
-		  "server_port": ${PT4},
-		  "tag": "CF_V4_${IP4}_${PT4}",
+		  "server": "${P}",
+		  "server_port": ${W},
+		  "tag": "CF_V4_${P}_${W}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP5}",
-		  "server_port": ${PT5},
-		  "tag": "CF_V5_${IP5}_${PT5}",
+		  "server": "${H}",
+		  "server_port": ${j},
+		  "tag": "CF_V5_${H}_${j}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP6}",
-		  "server_port": ${PT6},
-		  "tag": "CF_V6_${IP6}_${PT6}",
+		  "server": "${R}",
+		  "server_port": ${O},
+		  "tag": "CF_V6_${R}_${O}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP7}",
-		  "server_port": ${PT7},
-		  "tag": "CF_V7_${IP7}_${PT7}",
+		  "server": "${z}",
+		  "server_port": ${G},
+		  "tag": "CF_V7_${z}_${G}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{     
-		  "server": "${IP8}",
-		  "server_port": ${PT8},
-		  "tag": "CF_V8_${IP8}_${PT8}",
+		  "server": "${i}",
+		  "server_port": ${y},
+		  "tag": "CF_V8_${i}_${y}",
 		  "tls": {
 			"enabled": true,
-			"server_name": "${hostName}",
+			"server_name": "${e}",
 			"insecure": false,
 			"utls": {
 			  "enabled": true,
@@ -1704,22 +841,22 @@ return `{
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP9}",
-		  "server_port": ${PT9},
-		  "tag": "CF_V9_${IP9}_${PT9}",
+		  "server": "${c}",
+		  "server_port": ${h},
+		  "tag": "CF_V9_${c}_${h}",
 		  "tls": {
 			"enabled": true,
-			"server_name": "${hostName}",
+			"server_name": "${e}",
 			"insecure": false,
 			"utls": {
 			  "enabled": true,
@@ -1730,22 +867,22 @@ return `{
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP10}",
-		  "server_port": ${PT10},
-		  "tag": "CF_V10_${IP10}_${PT10}",
+		  "server": "${l}",
+		  "server_port": ${b},
+		  "tag": "CF_V10_${l}_${b}",
 		  "tls": {
 			"enabled": true,
-			"server_name": "${hostName}",
+			"server_name": "${e}",
 			"insecure": false,
 			"utls": {
 			  "enabled": true,
@@ -1756,22 +893,22 @@ return `{
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP11}",
-		  "server_port": ${PT11},
-		  "tag": "CF_V11_${IP11}_${PT11}",
+		  "server": "${p}",
+		  "server_port": ${f},
+		  "tag": "CF_V11_${p}_${f}",
 		  "tls": {
 			"enabled": true,
-			"server_name": "${hostName}",
+			"server_name": "${e}",
 			"insecure": false,
 			"utls": {
 			  "enabled": true,
@@ -1782,22 +919,22 @@ return `{
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP12}",
-		  "server_port": ${PT12},
-		  "tag": "CF_V12_${IP12}_${PT12}",
+		  "server": "${$}",
+		  "server_port": ${w},
+		  "tag": "CF_V12_${$}_${w}",
 		  "tls": {
 			"enabled": true,
-			"server_name": "${hostName}",
+			"server_name": "${e}",
 			"insecure": false,
 			"utls": {
 			  "enabled": true,
@@ -1808,22 +945,22 @@ return `{
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
-		  "server": "${IP13}",
-		  "server_port": ${PT13},
-		  "tag": "CF_V13_${IP13}_${PT13}",
+		  "server": "${_}",
+		  "server_port": ${g},
+		  "tag": "CF_V13_${_}_${g}",
 		  "tls": {
 			"enabled": true,
-			"server_name": "${hostName}",
+			"server_name": "${e}",
 			"insecure": false,
 			"utls": {
 			  "enabled": true,
@@ -1834,14 +971,14 @@ return `{
 		  "transport": {
 			"headers": {
 			  "Host": [
-				"${hostName}"
+				"${e}"
 			  ]
 			},
 			"path": "/?ed=2560",
 			"type": "ws"
 		  },
-		  "type": "\u0076\u006c\u0065\u0073\u0073",
-		  "uuid": "${userID}"
+		  "type": "vless",
+		  "uuid": "${t}"
 		},
 		{
 		  "tag": "direct",
@@ -1851,19 +988,19 @@ return `{
 		  "tag": "auto",
 		  "type": "urltest",
 		  "outbounds": [
-			"CF_V1_${IP1}_${PT1}",
-			"CF_V2_${IP2}_${PT2}",
-			"CF_V3_${IP3}_${PT3}",
-			"CF_V4_${IP4}_${PT4}",
-			"CF_V5_${IP5}_${PT5}",
-			"CF_V6_${IP6}_${PT6}",
-			"CF_V7_${IP7}_${PT7}",
-			"CF_V8_${IP8}_${PT8}",
-			"CF_V9_${IP9}_${PT9}",
-			"CF_V10_${IP10}_${PT10}",
-			"CF_V11_${IP11}_${PT11}",
-			"CF_V12_${IP12}_${PT12}",
-			"CF_V13_${IP13}_${PT13}"
+			"CF_V1_${A}_${U}",
+			"CF_V2_${T}_${E}",
+			"CF_V3_${S}_${L}",
+			"CF_V4_${P}_${W}",
+			"CF_V5_${H}_${j}",
+			"CF_V6_${R}_${O}",
+			"CF_V7_${z}_${G}",
+			"CF_V8_${i}_${y}",
+			"CF_V9_${c}_${h}",
+			"CF_V10_${l}_${b}",
+			"CF_V11_${p}_${f}",
+			"CF_V12_${$}_${w}",
+			"CF_V13_${_}_${g}"
 		  ],
 		  "url": "https://www.gstatic.com/generate_204",
 		  "interval": "1m",
@@ -1947,16 +1084,12 @@ return `{
 		"interval": "30m",
 		"detour": "direct"
 	  }
-	}`
-}
-
-function getptyConfig(userID, hostName) {
-	const \u0076\u006c\u0065\u0073\u0073share = btoa(`\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP8}:${PT8}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V8_${IP8}_${PT8}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP9}:${PT9}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V9_${IP9}_${PT9}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP10}:${PT10}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V10_${IP10}_${PT10}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP11}:${PT11}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V11_${IP11}_${PT11}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP12}:${PT12}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V12_${IP12}_${PT12}\n\u0076\u006c\u0065\u0073\u0073\u003A//${userID}\u0040${IP13}:${PT13}?encryption=none&security=tls&sni=${hostName}&fp=randomized&type=ws&host=${hostName}&path=%2F%3Fed%3D2560#CF_V13_${IP13}_${PT13}`);	
-		return `${\u0076\u006c\u0065\u0073\u0073share}`
-	}
-	
-function getpclConfig(userID, hostName) {
-return `
+	}`}function ke(t,e){return`${btoa(`vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
+vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
+vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
+vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
+vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`)}`}function ve(t,e){return`
 port: 7890
 allow-lan: true
 mode: rule
@@ -1986,137 +1119,133 @@ dns:
       - 240.0.0.0/4
 
 proxies:
-- name: CF_V8_${IP8}_${PT8}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP8.replace(/[\[\]]/g, '')}
-  port: ${PT8}
-  uuid: ${userID}
+- name: CF_V8_${i}_${y}
+  type: vless
+  server: ${i.replace(/[\[\]]/g,"")}
+  port: ${y}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V9_${IP9}_${PT9}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP9.replace(/[\[\]]/g, '')}
-  port: ${PT9}
-  uuid: ${userID}
+- name: CF_V9_${c}_${h}
+  type: vless
+  server: ${c.replace(/[\[\]]/g,"")}
+  port: ${h}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V10_${IP10}_${PT10}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP10.replace(/[\[\]]/g, '')}
-  port: ${PT10}
-  uuid: ${userID}
+- name: CF_V10_${l}_${b}
+  type: vless
+  server: ${l.replace(/[\[\]]/g,"")}
+  port: ${b}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V11_${IP11}_${PT11}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP11.replace(/[\[\]]/g, '')}
-  port: ${PT11}
-  uuid: ${userID}
+- name: CF_V11_${p}_${f}
+  type: vless
+  server: ${p.replace(/[\[\]]/g,"")}
+  port: ${f}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V12_${IP12}_${PT12}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP12.replace(/[\[\]]/g, '')}
-  port: ${PT12}
-  uuid: ${userID}
+- name: CF_V12_${$}_${w}
+  type: vless
+  server: ${$.replace(/[\[\]]/g,"")}
+  port: ${w}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
-- name: CF_V13_${IP13}_${PT13}
-  type: \u0076\u006c\u0065\u0073\u0073
-  server: ${IP13.replace(/[\[\]]/g, '')}
-  port: ${PT13}
-  uuid: ${userID}
+- name: CF_V13_${_}_${g}
+  type: vless
+  server: ${_.replace(/[\[\]]/g,"")}
+  port: ${g}
+  uuid: ${t}
   udp: false
   tls: true
   network: ws
-  servername: ${hostName}
+  servername: ${e}
   ws-opts:
     path: "/?ed=2560"
     headers:
-      Host: ${hostName}
+      Host: ${e}
 
 proxy-groups:
-- name: 负载均衡
+- name: \u8D1F\u8F7D\u5747\u8861
   type: load-balance
   url: http://www.gstatic.com/generate_204
   interval: 300
   proxies:
-    - CF_V8_${IP8}_${PT8}
-    - CF_V9_${IP9}_${PT9}
-    - CF_V10_${IP10}_${PT10}
-    - CF_V11_${IP11}_${PT11}
-    - CF_V12_${IP12}_${PT12}
-    - CF_V13_${IP13}_${PT13}
+    - CF_V8_${i}_${y}
+    - CF_V9_${c}_${h}
+    - CF_V10_${l}_${b}
+    - CF_V11_${p}_${f}
+    - CF_V12_${$}_${w}
+    - CF_V13_${_}_${g}
 
-- name: 自动选择
+- name: \u81EA\u52A8\u9009\u62E9
   type: url-test
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-    - CF_V8_${IP8}_${PT8}
-    - CF_V9_${IP9}_${PT9}
-    - CF_V10_${IP10}_${PT10}
-    - CF_V11_${IP11}_${PT11}
-    - CF_V12_${IP12}_${PT12}
-    - CF_V13_${IP13}_${PT13}
+    - CF_V8_${i}_${y}
+    - CF_V9_${c}_${h}
+    - CF_V10_${l}_${b}
+    - CF_V11_${p}_${f}
+    - CF_V12_${$}_${w}
+    - CF_V13_${_}_${g}
 
-- name: 🌍选择代理
+- name: \u{1F30D}\u9009\u62E9\u4EE3\u7406
   type: select
   proxies:
-    - 负载均衡
-    - 自动选择
+    - \u8D1F\u8F7D\u5747\u8861
+    - \u81EA\u52A8\u9009\u62E9
     - DIRECT
-    - CF_V8_${IP8}_${PT8}
-    - CF_V9_${IP9}_${PT9}
-    - CF_V10_${IP10}_${PT10}
-    - CF_V11_${IP11}_${PT11}
-    - CF_V12_${IP12}_${PT12}
-    - CF_V13_${IP13}_${PT13}
+    - CF_V8_${i}_${y}
+    - CF_V9_${c}_${h}
+    - CF_V10_${l}_${b}
+    - CF_V11_${p}_${f}
+    - CF_V12_${$}_${w}
+    - CF_V13_${_}_${g}
 
 rules:
   - GEOIP,LAN,DIRECT
   - GEOIP,CN,DIRECT
-  - MATCH,🌍选择代理`
-}
-		
-function getpsbConfig(userID, hostName) {
-return `{
+  - MATCH,\u{1F30D}\u9009\u62E9\u4EE3\u7406`}function xe(t,e){return`{
 		  "log": {
 			"disabled": false,
 			"level": "info",
@@ -2215,21 +1344,21 @@ return `{
 			  "default": "auto",
 			  "outbounds": [
 				"auto",
-				"CF_V8_${IP8}_${PT8}",
-				"CF_V9_${IP9}_${PT9}",
-				"CF_V10_${IP10}_${PT10}",
-				"CF_V11_${IP11}_${PT11}",
-				"CF_V12_${IP12}_${PT12}",
-				"CF_V13_${IP13}_${PT13}"
+				"CF_V8_${i}_${y}",
+				"CF_V9_${c}_${h}",
+				"CF_V10_${l}_${b}",
+				"CF_V11_${p}_${f}",
+				"CF_V12_${$}_${w}",
+				"CF_V13_${_}_${g}"
 			  ]
 			},
 			{
-			  "server": "${IP8}",
-			  "server_port": ${PT8},
-			  "tag": "CF_V8_${IP8}_${PT8}",
+			  "server": "${i}",
+			  "server_port": ${y},
+			  "tag": "CF_V8_${i}_${y}",
 			  "tls": {
 				"enabled": true,
-				"server_name": "${hostName}",
+				"server_name": "${e}",
 				"insecure": false,
 				"utls": {
 				  "enabled": true,
@@ -2240,22 +1369,22 @@ return `{
 			  "transport": {
 				"headers": {
 				  "Host": [
-					"${hostName}"
+					"${e}"
 				  ]
 				},
 				"path": "/?ed=2560",
 				"type": "ws"
 			  },
-			  "type": "\u0076\u006c\u0065\u0073\u0073",
-			  "uuid": "${userID}"
+			  "type": "vless",
+			  "uuid": "${t}"
 			},
 			{
-			  "server": "${IP9}",
-			  "server_port": ${PT9},
-			  "tag": "CF_V9_${IP9}_${PT9}",
+			  "server": "${c}",
+			  "server_port": ${h},
+			  "tag": "CF_V9_${c}_${h}",
 			  "tls": {
 				"enabled": true,
-				"server_name": "${hostName}",
+				"server_name": "${e}",
 				"insecure": false,
 				"utls": {
 				  "enabled": true,
@@ -2266,22 +1395,22 @@ return `{
 			  "transport": {
 				"headers": {
 				  "Host": [
-					"${hostName}"
+					"${e}"
 				  ]
 				},
 				"path": "/?ed=2560",
 				"type": "ws"
 			  },
-			  "type": "\u0076\u006c\u0065\u0073\u0073",
-			  "uuid": "${userID}"
+			  "type": "vless",
+			  "uuid": "${t}"
 			},
 			{
-			  "server": "${IP10}",
-			  "server_port": ${PT10},
-			  "tag": "CF_V10_${IP10}_${PT10}",
+			  "server": "${l}",
+			  "server_port": ${b},
+			  "tag": "CF_V10_${l}_${b}",
 			  "tls": {
 				"enabled": true,
-				"server_name": "${hostName}",
+				"server_name": "${e}",
 				"insecure": false,
 				"utls": {
 				  "enabled": true,
@@ -2292,22 +1421,22 @@ return `{
 			  "transport": {
 				"headers": {
 				  "Host": [
-					"${hostName}"
+					"${e}"
 				  ]
 				},
 				"path": "/?ed=2560",
 				"type": "ws"
 			  },
-			  "type": "\u0076\u006c\u0065\u0073\u0073",
-			  "uuid": "${userID}"
+			  "type": "vless",
+			  "uuid": "${t}"
 			},
 			{
-			  "server": "${IP11}",
-			  "server_port": ${PT11},
-			  "tag": "CF_V11_${IP11}_${PT11}",
+			  "server": "${p}",
+			  "server_port": ${f},
+			  "tag": "CF_V11_${p}_${f}",
 			  "tls": {
 				"enabled": true,
-				"server_name": "${hostName}",
+				"server_name": "${e}",
 				"insecure": false,
 				"utls": {
 				  "enabled": true,
@@ -2318,22 +1447,22 @@ return `{
 			  "transport": {
 				"headers": {
 				  "Host": [
-					"${hostName}"
+					"${e}"
 				  ]
 				},
 				"path": "/?ed=2560",
 				"type": "ws"
 			  },
-			  "type": "\u0076\u006c\u0065\u0073\u0073",
-			  "uuid": "${userID}"
+			  "type": "vless",
+			  "uuid": "${t}"
 			},
 			{
-			  "server": "${IP12}",
-			  "server_port": ${PT12},
-			  "tag": "CF_V12_${IP12}_${PT12}",
+			  "server": "${$}",
+			  "server_port": ${w},
+			  "tag": "CF_V12_${$}_${w}",
 			  "tls": {
 				"enabled": true,
-				"server_name": "${hostName}",
+				"server_name": "${e}",
 				"insecure": false,
 				"utls": {
 				  "enabled": true,
@@ -2344,22 +1473,22 @@ return `{
 			  "transport": {
 				"headers": {
 				  "Host": [
-					"${hostName}"
+					"${e}"
 				  ]
 				},
 				"path": "/?ed=2560",
 				"type": "ws"
 			  },
-			  "type": "\u0076\u006c\u0065\u0073\u0073",
-			  "uuid": "${userID}"
+			  "type": "vless",
+			  "uuid": "${t}"
 			},
 			{
-			  "server": "${IP13}",
-			  "server_port": ${PT13},
-			  "tag": "CF_V13_${IP13}_${PT13}",
+			  "server": "${_}",
+			  "server_port": ${g},
+			  "tag": "CF_V13_${_}_${g}",
 			  "tls": {
 				"enabled": true,
-				"server_name": "${hostName}",
+				"server_name": "${e}",
 				"insecure": false,
 				"utls": {
 				  "enabled": true,
@@ -2370,14 +1499,14 @@ return `{
 			  "transport": {
 				"headers": {
 				  "Host": [
-					"${hostName}"
+					"${e}"
 				  ]
 				},
 				"path": "/?ed=2560",
 				"type": "ws"
 			  },
-			  "type": "\u0076\u006c\u0065\u0073\u0073",
-			  "uuid": "${userID}"
+			  "type": "vless",
+			  "uuid": "${t}"
 			},
 			{
 			  "tag": "direct",
@@ -2387,12 +1516,12 @@ return `{
 			  "tag": "auto",
 			  "type": "urltest",
 			  "outbounds": [
-				"CF_V8_${IP8}_${PT8}",
-				"CF_V9_${IP9}_${PT9}",
-				"CF_V10_${IP10}_${PT10}",
-				"CF_V11_${IP11}_${PT11}",
-				"CF_V12_${IP12}_${PT12}",
-				"CF_V13_${IP13}_${PT13}"
+				"CF_V8_${i}_${y}",
+				"CF_V9_${c}_${h}",
+				"CF_V10_${l}_${b}",
+				"CF_V11_${p}_${f}",
+				"CF_V12_${$}_${w}",
+				"CF_V13_${_}_${g}"
 			  ],
 			  "url": "https://www.gstatic.com/generate_204",
 			  "interval": "1m",
@@ -2476,5 +1605,4 @@ return `{
 			"interval": "30m",
 			"detour": "direct"
 		  }
-		}`;
-} 
+		}`}export{Te as default};

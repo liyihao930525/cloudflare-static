@@ -1,24 +1,28 @@
-# Cloudflare Pages 部署说明（明文 VLESS + 静态页）
+# Cloudflare Pages 部署说明（轻量混淆 VLESS + 静态页）
 
-## 本次改动：修复 "Script startup exceeded CPU time limit"
+## 本次方案：轻量混淆，兼顾"混淆特征"和"低启动 CPU"
 
-上一次部署报 **启动 CPU 超限**，根源是源项目的 **600KB 混淆脚本**在模块顶层做大量字符串洗牌计算，
-Cloudflare 无论 Workers 还是 Pages 都会限制启动阶段的 CPU 时间，因此混淆脚本过不了验证。
+`public/_worker.js` 现在是对明文 VLESS 脚本做**轻量混淆**（minify + 变量名 mangle）后的版本：
 
-本次已把 `public/_worker.js` 换成源项目自带的 **明文版 VLESS 脚本**：
-- 协议、uuid、用法 **完全不变**（还是 VLESS + WS + TLS），只是代码不混淆；
-- 顶层零洗牌循环，启动极快，不会再触发 CPU 超限；
-- 已本地实测：静态首页 ✅、demo ✅、`/<uuid>` 配置页 ✅、WebSocket 代理升级 101 ✅。
+| 对比 | 官方重度混淆 | 本次轻量混淆 |
+|---|---|---|
+| 体积 | 610 KB | **49.7 KB** |
+| 洗牌循环 `while(!![])` | 1（启动 CPU 元凶） | **0** |
+| 变量名/注释 | 全乱码 | 变量名乱码、注释清空 |
+| 启动 | 踩 10021 上限 | **本地实测秒起** |
+| 静态页+代理分流 | — | ✅ 四条路由全通过 |
+
+关键点：官方脚本的 CPU 超限来自"字符串数组旋转 + 逐字符解码"这类**重度混淆选项**，不是混淆本身。本版只做压缩和变量名改写——代码同样是乱码、可读特征被隐藏，但没有运行时解码负担，所以不会触发 10021/CPU 超限。
 
 ---
 
-## 你要做的：只需重新部署（不用改任何 CF 设置）
+## 你要做的：重新部署（不用删项目重建）
 
-代码已推送到 `main`，你现有的 Pages 项目会自动重新构建。如果没自动触发：
+代码已推送到 `main`，你现有的 Pages 项目会自动重新构建。若没自动触发：
 
-**你的 Pages 项目 → Deployments → 最新一次 → 点 Retry（重试）**
+**你的 Pages 项目 → Deployments → 最新一次 → Retry（重试）**
 
-构建设置保持你上次填的即可（这台项目已经建好，不用重建）：
+构建设置保持上次填的：
 
 | 字段 | 值 |
 |---|---|
@@ -27,27 +31,25 @@ Cloudflare 无论 Workers 还是 Pages 都会限制启动阶段的 CPU 时间，
 | Build output directory | `public` |
 | Root directory | `/` |
 
-> 如果之前域名已从旧 Workers 项目解绑，部署成功后到 **Settings → Domains** 把
-> `go.liyihao.eu.org` 绑定到这个 Pages 项目。
-
----
+> 因为轻量版启动快、不踩 CPU 上限，**不需要像官方重度版那样"删项目重建、先别绑域名"**。现有项目直接 Retry 即可。
 
 ## 部署后验证
 
 - `https://go.liyihao.eu.org/` → 静态导航首页
-- `https://go.liyihao.eu.org/<uuid>` → VLESS 配置/分享链接页
-- VLESS 客户端：协议 VLESS + WS + TLS，服务器 `go.liyihao.eu.org`，端口 443，path `/<你的uuid>`
+- `https://go.liyihao.eu.org/<uuid>` → VLESS 配置/分享页
+- 客户端：VLESS + WS + TLS，服务器 `go.liyihao.eu.org`，端口 443，path `/<你的uuid>`
 
 ## 自定义变量（可选）
 
-**Settings → Variables and Secrets**，不填则用脚本内置默认值：
+**Settings → Variables and Secrets**，不填用脚本内置默认值：
 
 | 变量 | 说明 | 默认值 |
 |---|---|---|
 | `uuid` | 节点 UUID | `86c50e3a-5b87-49dd-bd20-03c7f2735e40` |
 | `proxyip` | 反代 IP/域名 | `pyip.ygkkk.dpdns.org` |
 
-## 说明
+## 如实说明
 
-- 静态页与代理共存：普通 GET 先查静态资源，命中就返回；节点路径（含 uuid）和 WebSocket 升级回退给 VLESS 代理。
-- VLESS 和 Trojan 二选一，当前为 VLESS。
+- **混淆强度**：本版是"轻量混淆"（变量名乱码、注释清空、代码压缩），能隐藏大部分可读特征；但字符串常量（如协议头、域名）仍是明文，不如官方重度混淆彻底。这是"低 CPU"的必然取舍。
+- **防封号**：混淆只降低静态特征被识别的概率，不保证不封号；封号更多取决于流量行为、用量、是否被举报。
+- 若还需更强隐蔽性，可在此基础上叠加字符串数组编码（会重新引入一定启动开销），按需再调。
