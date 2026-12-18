@@ -1,42 +1,38 @@
 # cloudflare-static 部署说明
 
-本项目采用 **Worker + Static Assets** 模式：同一个 Worker 同时提供静态页面和代理功能。
+本项目采用 **Worker + Static Assets** 模式：同一个 Worker 同时提供静态页面和代理功能，两者互不干扰。
 
 ## 工作原理
 
 - 静态文件放在 `public/`（来自 webPages 的前端 demo 合集，`/` 为导航首页）。
-- Cloudflare 会**优先返回静态文件**；当请求的路径在 `public/` 中不存在时，才交给 `worker.js` 处理。
-- 因此：访问站点首页和各个 demo 走静态托管；访问 `/<你的uuid>` 等代理路径走 Worker 代理逻辑。两者互不干扰。
+- Cloudflare **优先返回静态文件**；当请求是 WebSocket 升级请求（代理）或路径在 `public/` 中不存在时，才交给 `worker.js` 处理。
+- 因此：浏览器访问首页和各 demo 走静态托管；代理客户端发起的 WebSocket 连接走 Worker 代理逻辑。
 
-## 当前启用的代理
+## 当前启用的代理：Socks5 / HTTP
 
-默认启用 **VLESS**（`worker.js`，即 `Vless_workers_pages/_worker.js` 的副本）。
+`worker.js` 来自 `s5http_wkpgs/_worker.js`，是一个未混淆的标准 Worker 脚本，提供 Socks5/HTTP 代理（基于 WebSocket + `cloudflare:sockets`）。它稳定、不会触发启动 CPU 限制。
 
-### 配置变量
+### 配置
 
-在 Cloudflare 控制台 `Workers 和 Pages > 本项目 > 设置 > 变量` 中添加：
+打开 `worker.js` 顶部两行按需修改：
 
-| 变量名 | 说明 |
-| --- | --- |
-| `uuid` | 你的 UUID（不填则用脚本内置的默认值） |
-| `proxyip` | 可选，反代 IP/域名 |
+```js
+const pyip = ['pyip.ygkkk.dpdns.org']; // 自定义 proxyip（可选）
+const token = '';                       // 鉴权密码，客户端需保持一致；留空表示不鉴权
+```
 
-> 脚本顶部也内置了默认值，可直接改 `worker.js` 第 1-2 行的 `userID` 和 `proxyIPs`。
+- `pyip`：反代 IP / 域名，留空则直连目标。
+- `token`：设置后，客户端 WebSocket 握手需带 `Sec-WebSocket-Protocol: <token>`，否则返回 401。
 
-### 切换到 Trojan
+### 客户端
 
-如果需要 Trojan 而不是 VLESS，只需两步：
+使用支持 CF Workers Socks5/HTTP 代理的客户端（如本项目 `s5http_wkpgs/` 目录下的客户端），服务器地址填 `go.liyihao.eu.org`，TLS 开 WebSocket 端口 443。
 
-1. 用 Trojan 脚本覆盖入口：
-   ```bash
-   cp Trojan_workers_pages/_worker.js worker.js
-   ```
-   > 注意：Trojan 脚本同理，若打包报 `Cannot assign to "X" because it is a constant`，把报错处声明的 `const` 改为 `let` 即可。
-2. 变量改用 `pswd`（密码）和 `proxyip`。
+## 为什么不用 VLESS / Trojan 脚本
 
-然后重新部署。
+`Vless_workers_pages/_worker.js` 和 `Trojan_workers_pages/_worker.js` 是高度混淆的脚本（600KB+）。它们在 Cloudflare Workers 运行时里执行时会触发启动 CPU 超限（错误 10021）或运行时卡死（错误 522），并连带导致静态页也无法访问。因此改用稳定的未混淆 Socks5/HTTP 脚本。
 
-> VLESS 与 Trojan 是两套互斥逻辑，一个 Worker 只能启用其一。
+> 若你确实需要 VLESS/Trojan 协议，建议单独用一个 Cloudflare **Pages** 项目部署原始 `_worker.js`（Pages 原生支持，不走 esbuild 打包），与本站分离。
 
 ## 部署
 
