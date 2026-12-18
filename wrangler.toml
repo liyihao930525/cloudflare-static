@@ -1,7 +1,8 @@
 name = "cloudflare-static"
+main = "worker.js"
 compatibility_date = "2026-12-18"
 
-# Static assets-only Worker: no `main` entry required.
-# This directory holds the webPages demos served by Cloudflare.
+# Static pages take priority; requests that don't match a static file fall
+# through to the Worker (VLESS proxy logic in worker.js).
 [assets]
 directory = "./public"
