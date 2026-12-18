@@ -1,26 +1,26 @@
-import{connect as de}from"cloudflare:sockets";let k="86c50e3a-5b87-49dd-bd20-03c7f2735e40";const ne=["pyip.ygkkk.dpdns.org"],te=[""];let N="www.visa.com.sg",A="www.visa.com",T="cis.visa.com",S="africa.visa.com",P="www.visa.com.sg",H="www.visaeurope.at",R="www.visa.com.mt",z="qa.visamiddleeast.com",i="usa.visa.com",c="myanmar.visa.com",l="www.visa.com.tw",p="www.visaeurope.ch",$="www.visa.com.br",_="www.visasoutheasteurope.com",U="80",E="8080",L="8880",W="2052",j="2082",O="2086",G="2095",y="443",h="8443",b="2053",f="2083",w="2087",g="2096",C=ne[Math.floor(Math.random()*ne.length)],X=C.match(/:(\d+)$/)?C.match(/:(\d+)$/)[1]:"443";const ie="https://cloudflare-dns.com/dns-query";if(!oe(k))throw new Error("uuid is not valid");var Te={async fetch(t,e,V){try{const u=(t.method||"GET").toUpperCase(),m=(t.headers&&t.headers.get("Upgrade")||"").toLowerCase(),F=decodeURIComponent(new URL(t.url).pathname),r=!!(typeof k<"u"&&k&&F.indexOf(k)>=0);if((u==="GET"||u==="HEAD")&&m!=="websocket"&&!r&&e.ASSETS){const s=await e.ASSETS.fetch(t);if(s&&s.status!==404&&s.status!==410)return s}}catch{}try{const{proxyip:u}=e;if(k=e.uuid||k,u)if(u.includes("]:")){let r=u.lastIndexOf(":");X=u.slice(r+1),C=u.slice(0,r)}else!u.includes("]:")&&!u.includes("]")?[C,X="443"]=u.split(":"):(X="443",C=u);else if(C.includes("]:")){let r=C.lastIndexOf(":");X=C.slice(r+1),C=C.slice(0,r)}else{const r=C.match(/^(.*?)(?::(\d+))?$/);C=r[1];let s=r[2]||"443";console.log("IP:",C,"Port:",s)}console.log("ProxyIP:",C),console.log("ProxyPort:",X),N=e.cdnip||N,A=e.ip1||A,T=e.ip2||T,S=e.ip3||S,P=e.ip4||P,H=e.ip5||H,R=e.ip6||R,z=e.ip7||z,i=e.ip8||i,c=e.ip9||c,l=e.ip10||l,p=e.ip11||p,$=e.ip12||$,_=e.ip13||_,U=e.pt1||U,E=e.pt2||E,L=e.pt3||L,W=e.pt4||W,j=e.pt5||j,O=e.pt6||O,G=e.pt7||G,y=e.pt8||y,h=e.pt9||h,b=e.pt10||b,f=e.pt11||f,w=e.pt12||w,g=e.pt13||g;const m=t.headers.get("Upgrade"),F=new URL(t.url);if(!m||m!=="websocket"){const r=new URL(t.url);switch(r.pathname){case`/${k}`:{const a=Fe(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/html;charset=utf-8"}})}case`/${k}/ty`:{const a=Ce(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/cl`:{const a=Ve(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/sb`:{const a=me(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}})}case`/${k}/pty`:{const a=ke(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/pcl`:{const a=ve(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${k}/psb`:{const a=xe(k,t.headers.get("Host"));return new Response(`${a}`,{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}})}default:if(te.includes(""))return new Response(JSON.stringify(t.cf,null,4),{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}});const s=te[Math.floor(Math.random()*te.length)],n=new Headers(t.headers);n.set("cf-connecting-ip","1.2.3.4"),n.set("x-forwarded-for","1.2.3.4"),n.set("x-real-ip","1.2.3.4"),n.set("referer","https://www.google.com/search?q=edtunnel");const o="https://"+s+r.pathname+r.search;let d=new Request(o,{method:t.method,headers:n,body:t.body,redirect:"manual"});const v=await fetch(d,{redirect:"manual"});return[301,302].includes(v.status)?new Response(`Redirects to ${s} are not allowed.`,{status:403,statusText:"Forbidden"}):v}}else{if(F.pathname.includes("/pyip=")){const r=F.pathname.split("=")[1];if(ce(r))if(C=r,C.includes("]:")){let s=C.lastIndexOf(":");X=C.slice(s+1),C=C.slice(0,s)}else!C.includes("]:")&&!C.includes("]")?[C,X="443"]=C.split(":"):X="443"}return await le(t)}}catch(u){let m=u;return new Response(m.toString())}}};function ce(t){var e=/^[\s\S]*$/;return e.test(t)}async function le(t){const e=new WebSocketPair,[V,u]=Object.values(e);u.accept();let m="",F="";const r=(a,B)=>{console.log(`[${m}:${F}] ${a}`,B||"")},s=t.headers.get("sec-websocket-protocol")||"",n=_e(u,s,r);let o={value:null},d=null,v=!1;return n.pipeTo(new WritableStream({async write(a,B){if(v&&d)return d(a);if(o.value){const I=o.value.writable.getWriter();await I.write(a),I.releaseLock();return}const{hasError:J,message:ue,portRemote:K=443,addressRemote:Y="",rawDataIndex:M,cloudflareVersion:Q=new Uint8Array([0,0]),isUDP:Z}=await ye(a,k);if(m=Y,F=`${K}--${Math.random()} ${Z?"udp ":"tcp "} `,J)throw new Error(ue);if(Z)if(K===53)v=!0;else throw new Error("UDP proxy only enable for DNS which is port 53");const q=new Uint8Array([Q[0],0]),D=a.slice(M);if(v){const{write:I}=await ge(u,q,r);d=I,d(D);return}$e(o,Y,K,D,u,q,r)},close(){r("readableWebSocketStream is close")},abort(a){r("readableWebSocketStream is abort",JSON.stringify(a))}})).catch(a=>{r("readableWebSocketStream pipeTo error",a)}),new Response(null,{status:101,webSocket:V})}async function se(t){try{const e=await pe();return e?e.users.some(u=>u.uuid===t):!1}catch(e){return console.error("Error:",e),!1}}async function pe(){return{users:[]}}async function $e(t,e,V,u,m,F,r){async function s(d,v){/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?).){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(d)&&(d=`${atob("d3d3Lg==")}${d}${atob("LnNzbGlwLmlv")}`);const a=de({hostname:d,port:v});t.value=a,r(`connected to ${d}:${v}`);const B=a.writable.getWriter();return await B.write(u),B.releaseLock(),a}async function n(){const d=await s(C||e,X||V);d.closed.catch(v=>{console.log("retry tcpSocket closed error",v)}).finally(()=>{ee(m)}),ae(d,m,F,null,r)}const o=await s(e,V);ae(o,m,F,n,r)}function _e(t,e,V){let u=!1;return new ReadableStream({start(F){t.addEventListener("message",n=>{if(u)return;const o=n.data;F.enqueue(o)}),t.addEventListener("close",()=>{ee(t),!u&&F.close()}),t.addEventListener("error",n=>{V("webSocketServer has error"),F.error(n)});const{earlyData:r,error:s}=he(e);s?F.error(s):r&&F.enqueue(r)},pull(F){},cancel(F){u||(V(`ReadableStream was canceled, due to ${F}`),u=!0,ee(t))}})}async function ye(t,e){if(t.byteLength<24)return{hasError:!0,message:"invalid data"};const V=new Uint8Array(t.slice(0,1));let u=!1,m=!1;const F=new Uint8Array(t.slice(1,17)),r=we(F),s=e.includes(",")?e.split(","):[e],n=await se(r);if(u=s.some(Z=>n||r===Z.trim()),console.log(`checkUuidInApi: ${await se(r)}, userID: ${r}`),!u)return{hasError:!0,message:"invalid user"};const o=new Uint8Array(t.slice(17,18))[0],d=new Uint8Array(t.slice(18+o,18+o+1))[0];if(d!==1)if(d===2)m=!0;else return{hasError:!0,message:`command ${d} is not support, command 01-tcp,02-udp,03-mux`};const v=18+o+1,a=t.slice(v,v+2),B=new DataView(a).getUint16(0);let J=v+2;const K=new Uint8Array(t.slice(J,J+1))[0];let Y=0,M=J+1,Q="";switch(K){case 1:Y=4,Q=new Uint8Array(t.slice(M,M+Y)).join(".");break;case 2:Y=new Uint8Array(t.slice(M,M+1))[0],M+=1,Q=new TextDecoder().decode(t.slice(M,M+Y));break;case 3:Y=16;const Z=new DataView(t.slice(M,M+Y)),q=[];for(let D=0;D<8;D++)q.push(Z.getUint16(D*2).toString(16));Q=q.join(":");break;default:return{hasError:!0,message:`invild  addressType is ${K}`}}return Q?{hasError:!1,addressRemote:Q,addressType:K,portRemote:B,rawDataIndex:M+Y,cloudflareVersion:V,isUDP:m}:{hasError:!0,message:`addressValue is empty, addressType is ${K}`}}async function ae(t,e,V,u,m){let F=0,r=[],s=V,n=!1;await t.readable.pipeTo(new WritableStream({start(){},async write(o,d){n=!0,e.readyState!==re&&d.error("webSocket.readyState is not open, maybe close"),s?(e.send(await new Blob([s,o]).arrayBuffer()),s=null):e.send(o)},close(){m(`remoteConnection!.readable is close with hasIncomingData is ${n}`)},abort(o){console.error("remoteConnection!.readable abort",o)}})).catch(o=>{console.error("remoteSocketToWS has exception ",o.stack||o),ee(e)}),n===!1&&u&&(m("retry"),u())}function he(t){if(!t)return{error:null};try{t=t.replace(/-/g,"+").replace(/_/g,"/");const e=atob(t);return{earlyData:Uint8Array.from(e,u=>u.charCodeAt(0)).buffer,error:null}}catch(e){return{error:e}}}function oe(t){return/^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(t)}const re=1,be=2;function ee(t){try{(t.readyState===re||t.readyState===be)&&t.close()}catch(e){console.error("safeCloseWebSocket error",e)}}const x=[];for(let t=0;t<256;++t)x.push((t+256).toString(16).slice(1));function fe(t,e=0){return(x[t[e+0]]+x[t[e+1]]+x[t[e+2]]+x[t[e+3]]+"-"+x[t[e+4]]+x[t[e+5]]+"-"+x[t[e+6]]+x[t[e+7]]+"-"+x[t[e+8]]+x[t[e+9]]+"-"+x[t[e+10]]+x[t[e+11]]+x[t[e+12]]+x[t[e+13]]+x[t[e+14]]+x[t[e+15]]).toLowerCase()}function we(t,e=0){const V=fe(t,e);if(!oe(V))throw TypeError("Stringified UUID is invalid");return V}async function ge(t,e,V){let u=!1;const m=new TransformStream({start(r){},transform(r,s){for(let n=0;n<r.byteLength;){const o=r.slice(n,n+2),d=new DataView(o).getUint16(0),v=new Uint8Array(r.slice(n+2,n+2+d));n=n+2+d,s.enqueue(v)}},flush(r){}});m.readable.pipeTo(new WritableStream({async write(r){const n=await(await fetch(ie,{method:"POST",headers:{"content-type":"application/dns-message"},body:r})).arrayBuffer(),o=n.byteLength,d=new Uint8Array([o>>8&255,o&255]);t.readyState===re&&(V(`doh success and dns message length is ${o}`),u?t.send(await new Blob([d,n]).arrayBuffer()):(t.send(await new Blob([e,d,n]).arrayBuffer()),u=!0))}})).catch(r=>{V("dns udp has error"+r)});const F=m.writable.getWriter();return{write(r){F.write(r)}}}function Fe(t,e){const V=`vless://${t}@${N}:8880?encryption=none&security=none&type=ws&host=${e}&path=%2F%3Fed%3D2560#${e}`,u=`vless://${t}@${N}:8443?encryption=none&security=tls&type=ws&host=${e}&sni=${e}&fp=random&path=%2F%3Fed%3D2560#${e}`,m=`\u752C\u54E5\u535A\u5BA2\u5730\u5740\uFF1Ahttps://ygkkk.blogspot.com
+import{connect as de}from"cloudflare:sockets";let v="86c50e3a-5b87-49dd-bd20-03c7f2735e40";const ne=["pyip.ygkkk.dpdns.org"],te=[""];let N="www.visa.com.sg",T="www.visa.com",S="cis.visa.com",P="africa.visa.com",H="www.visa.com.sg",R="www.visaeurope.at",z="www.visa.com.mt",U="qa.visamiddleeast.com",i="usa.visa.com",c="myanmar.visa.com",l="www.visa.com.tw",p="www.visaeurope.ch",$="www.visa.com.br",_="www.visasoutheasteurope.com",E="80",L="8080",W="8880",j="2052",O="2082",G="2086",M="2095",y="443",h="8443",f="2053",b="2083",w="2087",g="2096",F=ne[Math.floor(Math.random()*ne.length)],X=F.match(/:(\d+)$/)?F.match(/:(\d+)$/)[1]:"443";const ie="https://cloudflare-dns.com/dns-query";if(!oe(v))throw new Error("uuid is not valid");var Te={async fetch(t,e,C){try{const u=(t.method||"GET").toUpperCase(),V=(t.headers&&t.headers.get("Upgrade")||"").toLowerCase(),d=decodeURIComponent(new URL(t.url).pathname),r=!!(typeof v<"u"&&v&&d.indexOf(v)>=0)||!!(e.uuid&&d.indexOf(e.uuid)>=0);if((u==="GET"||u==="HEAD")&&V!=="websocket"&&!r&&e.ASSETS){const s=await e.ASSETS.fetch(t);if(s&&s.status!==404&&s.status!==410)return s}}catch{}try{const{proxyip:u}=e;if(v=e.uuid||v,u)if(u.includes("]:")){let r=u.lastIndexOf(":");X=u.slice(r+1),F=u.slice(0,r)}else!u.includes("]:")&&!u.includes("]")?[F,X="443"]=u.split(":"):(X="443",F=u);else if(F.includes("]:")){let r=F.lastIndexOf(":");X=F.slice(r+1),F=F.slice(0,r)}else{const r=F.match(/^(.*?)(?::(\d+))?$/);F=r[1];let s=r[2]||"443";console.log("IP:",F,"Port:",s)}console.log("ProxyIP:",F),console.log("ProxyPort:",X),N=e.cdnip||N,T=e.ip1||T,S=e.ip2||S,P=e.ip3||P,H=e.ip4||H,R=e.ip5||R,z=e.ip6||z,U=e.ip7||U,i=e.ip8||i,c=e.ip9||c,l=e.ip10||l,p=e.ip11||p,$=e.ip12||$,_=e.ip13||_,E=e.pt1||E,L=e.pt2||L,W=e.pt3||W,j=e.pt4||j,O=e.pt5||O,G=e.pt6||G,M=e.pt7||M,y=e.pt8||y,h=e.pt9||h,f=e.pt10||f,b=e.pt11||b,w=e.pt12||w,g=e.pt13||g;const V=t.headers.get("Upgrade"),d=new URL(t.url);if(!V||V!=="websocket"){const r=new URL(t.url),s=e.AUTH_KEY||e.authkey||"";if(s&&(r.searchParams.get("key")||"")!==s)return new Response("Forbidden: invalid key",{status:403,headers:{"Content-Type":"text/plain;charset=utf-8"}});switch(r.pathname){case`/${v}`:{const m=Fe(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"text/html;charset=utf-8"}})}case`/${v}/ty`:{const m=Ce(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${v}/cl`:{const m=Ve(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${v}/sb`:{const m=me(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}})}case`/${v}/pty`:{const m=ke(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${v}/pcl`:{const m=ve(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"text/plain;charset=utf-8"}})}case`/${v}/psb`:{const m=xe(v,t.headers.get("Host"));return new Response(`${m}`,{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}})}default:if(te.includes(""))return new Response(JSON.stringify(t.cf,null,4),{status:200,headers:{"Content-Type":"application/json;charset=utf-8"}});const a=te[Math.floor(Math.random()*te.length)],n=new Headers(t.headers);n.set("cf-connecting-ip","1.2.3.4"),n.set("x-forwarded-for","1.2.3.4"),n.set("x-real-ip","1.2.3.4"),n.set("referer","https://www.google.com/search?q=edtunnel");const o="https://"+a+r.pathname+r.search;let x=new Request(o,{method:t.method,headers:n,body:t.body,redirect:"manual"});const k=await fetch(x,{redirect:"manual"});return[301,302].includes(k.status)?new Response(`Redirects to ${a} are not allowed.`,{status:403,statusText:"Forbidden"}):k}}else{if(d.pathname.includes("/pyip=")){const r=d.pathname.split("=")[1];if(ce(r))if(F=r,F.includes("]:")){let s=F.lastIndexOf(":");X=F.slice(s+1),F=F.slice(0,s)}else!F.includes("]:")&&!F.includes("]")?[F,X="443"]=F.split(":"):X="443"}return await le(t)}}catch(u){let V=u;return new Response(V.toString())}}};function ce(t){var e=/^[\s\S]*$/;return e.test(t)}async function le(t){const e=new WebSocketPair,[C,u]=Object.values(e);u.accept();let V="",d="";const r=(k,m)=>{console.log(`[${V}:${d}] ${k}`,m||"")},s=t.headers.get("sec-websocket-protocol")||"",a=_e(u,s,r);let n={value:null},o=null,x=!1;return a.pipeTo(new WritableStream({async write(k,m){if(x&&o)return o(k);if(n.value){const I=n.value.writable.getWriter();await I.write(k),I.releaseLock();return}const{hasError:K,message:ue,portRemote:J=443,addressRemote:Y="",rawDataIndex:B,cloudflareVersion:Q=new Uint8Array([0,0]),isUDP:Z}=await ye(k,v);if(V=Y,d=`${J}--${Math.random()} ${Z?"udp ":"tcp "} `,K)throw new Error(ue);if(Z)if(J===53)x=!0;else throw new Error("UDP proxy only enable for DNS which is port 53");const q=new Uint8Array([Q[0],0]),D=k.slice(B);if(x){const{write:I}=await ge(u,q,r);o=I,o(D);return}$e(n,Y,J,D,u,q,r)},close(){r("readableWebSocketStream is close")},abort(k){r("readableWebSocketStream is abort",JSON.stringify(k))}})).catch(k=>{r("readableWebSocketStream pipeTo error",k)}),new Response(null,{status:101,webSocket:C})}async function se(t){try{const e=await pe();return e?e.users.some(u=>u.uuid===t):!1}catch(e){return console.error("Error:",e),!1}}async function pe(){return{users:[]}}async function $e(t,e,C,u,V,d,r){async function s(o,x){/^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?).){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/.test(o)&&(o=`${atob("d3d3Lg==")}${o}${atob("LnNzbGlwLmlv")}`);const k=de({hostname:o,port:x});t.value=k,r(`connected to ${o}:${x}`);const m=k.writable.getWriter();return await m.write(u),m.releaseLock(),k}async function a(){const o=await s(F||e,X||C);o.closed.catch(x=>{console.log("retry tcpSocket closed error",x)}).finally(()=>{ee(V)}),ae(o,V,d,null,r)}const n=await s(e,C);ae(n,V,d,a,r)}function _e(t,e,C){let u=!1;return new ReadableStream({start(d){t.addEventListener("message",a=>{if(u)return;const n=a.data;d.enqueue(n)}),t.addEventListener("close",()=>{ee(t),!u&&d.close()}),t.addEventListener("error",a=>{C("webSocketServer has error"),d.error(a)});const{earlyData:r,error:s}=he(e);s?d.error(s):r&&d.enqueue(r)},pull(d){},cancel(d){u||(C(`ReadableStream was canceled, due to ${d}`),u=!0,ee(t))}})}async function ye(t,e){if(t.byteLength<24)return{hasError:!0,message:"invalid data"};const C=new Uint8Array(t.slice(0,1));let u=!1,V=!1;const d=new Uint8Array(t.slice(1,17)),r=we(d),s=e.includes(",")?e.split(","):[e],a=await se(r);if(u=s.some(Z=>a||r===Z.trim()),console.log(`checkUuidInApi: ${await se(r)}, userID: ${r}`),!u)return{hasError:!0,message:"invalid user"};const n=new Uint8Array(t.slice(17,18))[0],o=new Uint8Array(t.slice(18+n,18+n+1))[0];if(o!==1)if(o===2)V=!0;else return{hasError:!0,message:`command ${o} is not support, command 01-tcp,02-udp,03-mux`};const x=18+n+1,k=t.slice(x,x+2),m=new DataView(k).getUint16(0);let K=x+2;const J=new Uint8Array(t.slice(K,K+1))[0];let Y=0,B=K+1,Q="";switch(J){case 1:Y=4,Q=new Uint8Array(t.slice(B,B+Y)).join(".");break;case 2:Y=new Uint8Array(t.slice(B,B+1))[0],B+=1,Q=new TextDecoder().decode(t.slice(B,B+Y));break;case 3:Y=16;const Z=new DataView(t.slice(B,B+Y)),q=[];for(let D=0;D<8;D++)q.push(Z.getUint16(D*2).toString(16));Q=q.join(":");break;default:return{hasError:!0,message:`invild  addressType is ${J}`}}return Q?{hasError:!1,addressRemote:Q,addressType:J,portRemote:m,rawDataIndex:B+Y,cloudflareVersion:C,isUDP:V}:{hasError:!0,message:`addressValue is empty, addressType is ${J}`}}async function ae(t,e,C,u,V){let d=0,r=[],s=C,a=!1;await t.readable.pipeTo(new WritableStream({start(){},async write(n,o){a=!0,e.readyState!==re&&o.error("webSocket.readyState is not open, maybe close"),s?(e.send(await new Blob([s,n]).arrayBuffer()),s=null):e.send(n)},close(){V(`remoteConnection!.readable is close with hasIncomingData is ${a}`)},abort(n){console.error("remoteConnection!.readable abort",n)}})).catch(n=>{console.error("remoteSocketToWS has exception ",n.stack||n),ee(e)}),a===!1&&u&&(V("retry"),u())}function he(t){if(!t)return{error:null};try{t=t.replace(/-/g,"+").replace(/_/g,"/");const e=atob(t);return{earlyData:Uint8Array.from(e,u=>u.charCodeAt(0)).buffer,error:null}}catch(e){return{error:e}}}function oe(t){return/^[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(t)}const re=1,fe=2;function ee(t){try{(t.readyState===re||t.readyState===fe)&&t.close()}catch(e){console.error("safeCloseWebSocket error",e)}}const A=[];for(let t=0;t<256;++t)A.push((t+256).toString(16).slice(1));function be(t,e=0){return(A[t[e+0]]+A[t[e+1]]+A[t[e+2]]+A[t[e+3]]+"-"+A[t[e+4]]+A[t[e+5]]+"-"+A[t[e+6]]+A[t[e+7]]+"-"+A[t[e+8]]+A[t[e+9]]+"-"+A[t[e+10]]+A[t[e+11]]+A[t[e+12]]+A[t[e+13]]+A[t[e+14]]+A[t[e+15]]).toLowerCase()}function we(t,e=0){const C=be(t,e);if(!oe(C))throw TypeError("Stringified UUID is invalid");return C}async function ge(t,e,C){let u=!1;const V=new TransformStream({start(r){},transform(r,s){for(let a=0;a<r.byteLength;){const n=r.slice(a,a+2),o=new DataView(n).getUint16(0),x=new Uint8Array(r.slice(a+2,a+2+o));a=a+2+o,s.enqueue(x)}},flush(r){}});V.readable.pipeTo(new WritableStream({async write(r){const a=await(await fetch(ie,{method:"POST",headers:{"content-type":"application/dns-message"},body:r})).arrayBuffer(),n=a.byteLength,o=new Uint8Array([n>>8&255,n&255]);t.readyState===re&&(C(`doh success and dns message length is ${n}`),u?t.send(await new Blob([o,a]).arrayBuffer()):(t.send(await new Blob([e,o,a]).arrayBuffer()),u=!0))}})).catch(r=>{C("dns udp has error"+r)});const d=V.writable.getWriter();return{write(r){d.write(r)}}}function Fe(t,e){const C=`vless://${t}@${N}:8880?encryption=none&security=none&type=ws&host=${e}&path=%2F%3Fed%3D2560#${e}`,u=`vless://${t}@${N}:8443?encryption=none&security=tls&type=ws&host=${e}&sni=${e}&fp=random&path=%2F%3Fed%3D2560#${e}`,V=`\u752C\u54E5\u535A\u5BA2\u5730\u5740\uFF1Ahttps://ygkkk.blogspot.com
 \u752C\u54E5YouTube\u9891\u9053\uFF1Ahttps://www.youtube.com/@ygkkk
 \u752C\u54E5TG\u7535\u62A5\u7FA4\u7EC4\uFF1Ahttps://t.me/ygkkktg
 \u752C\u54E5TG\u7535\u62A5\u9891\u9053\uFF1Ahttps://t.me/ygkkktgpd
 
-ProxyIP\u5168\u5C40\u8FD0\u884C\u4E2D\uFF1A${C}:${X}`,F=`https://${e}/${t}/ty`,r=`https://${e}/${t}/cl`,s=`https://${e}/${t}/sb`,n=`https://${e}/${t}/pty`,o=`https://${e}/${t}/pcl`,d=`https://${e}/${t}/psb`,v=btoa(`vless://${t}@${A}:${U}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V1_${A}_${U}
-vless://${t}@${T}:${E}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V2_${T}_${E}
-vless://${t}@${S}:${L}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V3_${S}_${L}
-vless://${t}@${P}:${W}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V4_${P}_${W}
-vless://${t}@${H}:${j}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V5_${H}_${j}
-vless://${t}@${R}:${O}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V6_${R}_${O}
-vless://${t}@${z}:${G}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V7_${z}_${G}
+ProxyIP\u5168\u5C40\u8FD0\u884C\u4E2D\uFF1A${F}:${X}`,d=`https://${e}/${t}/ty`,r=`https://${e}/${t}/cl`,s=`https://${e}/${t}/sb`,a=`https://${e}/${t}/pty`,n=`https://${e}/${t}/pcl`,o=`https://${e}/${t}/psb`,x=btoa(`vless://${t}@${T}:${E}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V1_${T}_${E}
+vless://${t}@${S}:${L}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V2_${S}_${L}
+vless://${t}@${P}:${W}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V3_${P}_${W}
+vless://${t}@${H}:${j}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V4_${H}_${j}
+vless://${t}@${R}:${O}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V5_${R}_${O}
+vless://${t}@${z}:${G}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V6_${z}_${G}
+vless://${t}@${U}:${M}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V7_${U}_${M}
 vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
 vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
-vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
-vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${l}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${f}
+vless://${t}@${p}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${b}
 vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
-vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`),a=btoa(`vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
+vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`),k=btoa(`vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
 vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
-vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
-vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${l}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${f}
+vless://${t}@${p}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${b}
 vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
-vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`),B=m.replace(/\n/g,"<br>"),J=`
+vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`),m=V.replace(/\n/g,"<br>"),K=`
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,14 +50,14 @@ function copyToClipboard(text) {
 `;return e.includes("workers.dev")?`
 <br>
 <br>
-${J}
+${K}
 <body>
 <div class="container">
     <div class="row">
         <div class="col-md-12">
             <h1>Cloudflare-workers/pages-vless\u4EE3\u7406\u811A\u672C V25.5.4</h1>
 	    <hr>
-            <p>${B}</p>
+            <p>${m}</p>
             <hr>
 	    <hr>
 	    <hr>
@@ -74,8 +74,8 @@ ${J}
 				<tbody>
 					<tr>
 						<td class="limited-width">\u5173\u95ED\u4E86TLS\u52A0\u5BC6\uFF0C\u65E0\u89C6\u57DF\u540D\u963B\u65AD</td>
-						<td class="limited-width">${V}</td>
-						<td><button class="btn btn-primary" onclick="copyToClipboard('${V}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+						<td class="limited-width">${C}</td>
+						<td><button class="btn btn-primary" onclick="copyToClipboard('${C}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 					</tr>
 				</tbody>
 			</table>
@@ -140,7 +140,7 @@ ${J}
 					</thead>
 					<tbody>
 						<tr>
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${v}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${x}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -155,8 +155,8 @@ ${J}
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${F}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${F}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+							<td class="limited-width">${d}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${d}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>	
@@ -197,14 +197,14 @@ ${J}
 `:`
 <br>
 <br>
-${J}
+${K}
 <body>
 <div class="container">
     <div class="row">
         <div class="col-md-12">
             <h1>Cloudflare-workers/pages-vless\u4EE3\u7406\u811A\u672C V25.5.4</h1>
 			<hr>
-            <p>${B}</p>
+            <p>${m}</p>
             <hr>
 			<hr>
 			<hr>
@@ -256,7 +256,7 @@ ${J}
 					</thead>
 					<tbody>
 						<tr>
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${a}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${k}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -271,8 +271,8 @@ ${J}
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${n}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${n}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+							<td class="limited-width">${a}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${a}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>	
@@ -285,8 +285,8 @@ ${J}
 						</thead>
 						<tbody>
 							<tr>
-								<td class="limited-width">${o}</td>	
-								<td><button class="btn btn-primary" onclick="copyToClipboard('${o}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+								<td class="limited-width">${n}</td>	
+								<td><button class="btn btn-primary" onclick="copyToClipboard('${n}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 							</tr>
 						</tbody>
 					</table>
@@ -299,8 +299,8 @@ ${J}
 					</thead>
 					<tbody>
 						<tr>
-							<td class="limited-width">${d}</td>	
-							<td><button class="btn btn-primary" onclick="copyToClipboard('${d}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
+							<td class="limited-width">${o}</td>	
+							<td><button class="btn btn-primary" onclick="copyToClipboard('${o}')">\u70B9\u51FB\u590D\u5236\u94FE\u63A5</button></td>
 						</tr>
 					</tbody>
 				</table>
@@ -310,17 +310,17 @@ ${J}
     </div>
 </div>
 </body>
-`}function Ce(t,e){return`${btoa(`vless://${t}@${A}:${U}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V1_${A}_${U}
-vless://${t}@${T}:${E}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V2_${T}_${E}
-vless://${t}@${S}:${L}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V3_${S}_${L}
-vless://${t}@${P}:${W}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V4_${P}_${W}
-vless://${t}@${H}:${j}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V5_${H}_${j}
-vless://${t}@${R}:${O}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V6_${R}_${O}
-vless://${t}@${z}:${G}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V7_${z}_${G}
+`}function Ce(t,e){return`${btoa(`vless://${t}@${T}:${E}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V1_${T}_${E}
+vless://${t}@${S}:${L}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V2_${S}_${L}
+vless://${t}@${P}:${W}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V3_${P}_${W}
+vless://${t}@${H}:${j}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V4_${H}_${j}
+vless://${t}@${R}:${O}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V5_${R}_${O}
+vless://${t}@${z}:${G}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V6_${z}_${G}
+vless://${t}@${U}:${M}?encryption=none&security=none&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V7_${U}_${M}
 vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
 vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
-vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
-vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${l}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${f}
+vless://${t}@${p}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${b}
 vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
 vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`)}`}function Ve(t,e){return`
 port: 7890
@@ -352,20 +352,7 @@ dns:
       - 240.0.0.0/4
 
 proxies:
-- name: CF_V1_${A}_${U}
-  type: vless
-  server: ${A.replace(/[\[\]]/g,"")}
-  port: ${U}
-  uuid: ${t}
-  udp: false
-  tls: false
-  network: ws
-  ws-opts:
-    path: "/?ed=2560"
-    headers:
-      Host: ${e}
-
-- name: CF_V2_${T}_${E}
+- name: CF_V1_${T}_${E}
   type: vless
   server: ${T.replace(/[\[\]]/g,"")}
   port: ${E}
@@ -378,7 +365,7 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V3_${S}_${L}
+- name: CF_V2_${S}_${L}
   type: vless
   server: ${S.replace(/[\[\]]/g,"")}
   port: ${L}
@@ -391,7 +378,7 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V4_${P}_${W}
+- name: CF_V3_${P}_${W}
   type: vless
   server: ${P.replace(/[\[\]]/g,"")}
   port: ${W}
@@ -404,7 +391,7 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V5_${H}_${j}
+- name: CF_V4_${H}_${j}
   type: vless
   server: ${H.replace(/[\[\]]/g,"")}
   port: ${j}
@@ -417,7 +404,7 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V6_${R}_${O}
+- name: CF_V5_${R}_${O}
   type: vless
   server: ${R.replace(/[\[\]]/g,"")}
   port: ${O}
@@ -430,10 +417,23 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V7_${z}_${G}
+- name: CF_V6_${z}_${G}
   type: vless
   server: ${z.replace(/[\[\]]/g,"")}
   port: ${G}
+  uuid: ${t}
+  udp: false
+  tls: false
+  network: ws
+  ws-opts:
+    path: "/?ed=2560"
+    headers:
+      Host: ${e}
+
+- name: CF_V7_${U}_${M}
+  type: vless
+  server: ${U.replace(/[\[\]]/g,"")}
+  port: ${M}
   uuid: ${t}
   udp: false
   tls: false
@@ -472,10 +472,10 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V10_${l}_${b}
+- name: CF_V10_${l}_${f}
   type: vless
   server: ${l.replace(/[\[\]]/g,"")}
-  port: ${b}
+  port: ${f}
   uuid: ${t}
   udp: false
   tls: true
@@ -486,10 +486,10 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V11_${p}_${f}
+- name: CF_V11_${p}_${b}
   type: vless
   server: ${p.replace(/[\[\]]/g,"")}
-  port: ${f}
+  port: ${b}
   uuid: ${t}
   udp: false
   tls: true
@@ -534,17 +534,17 @@ proxy-groups:
   url: http://www.gstatic.com/generate_204
   interval: 300
   proxies:
-    - CF_V1_${A}_${U}
-    - CF_V2_${T}_${E}
-    - CF_V3_${S}_${L}
-    - CF_V4_${P}_${W}
-    - CF_V5_${H}_${j}
-    - CF_V6_${R}_${O}
-    - CF_V7_${z}_${G}
+    - CF_V1_${T}_${E}
+    - CF_V2_${S}_${L}
+    - CF_V3_${P}_${W}
+    - CF_V4_${H}_${j}
+    - CF_V5_${R}_${O}
+    - CF_V6_${z}_${G}
+    - CF_V7_${U}_${M}
     - CF_V8_${i}_${y}
     - CF_V9_${c}_${h}
-    - CF_V10_${l}_${b}
-    - CF_V11_${p}_${f}
+    - CF_V10_${l}_${f}
+    - CF_V11_${p}_${b}
     - CF_V12_${$}_${w}
     - CF_V13_${_}_${g}
 
@@ -554,17 +554,17 @@ proxy-groups:
   interval: 300
   tolerance: 50
   proxies:
-    - CF_V1_${A}_${U}
-    - CF_V2_${T}_${E}
-    - CF_V3_${S}_${L}
-    - CF_V4_${P}_${W}
-    - CF_V5_${H}_${j}
-    - CF_V6_${R}_${O}
-    - CF_V7_${z}_${G}
+    - CF_V1_${T}_${E}
+    - CF_V2_${S}_${L}
+    - CF_V3_${P}_${W}
+    - CF_V4_${H}_${j}
+    - CF_V5_${R}_${O}
+    - CF_V6_${z}_${G}
+    - CF_V7_${U}_${M}
     - CF_V8_${i}_${y}
     - CF_V9_${c}_${h}
-    - CF_V10_${l}_${b}
-    - CF_V11_${p}_${f}
+    - CF_V10_${l}_${f}
+    - CF_V11_${p}_${b}
     - CF_V12_${$}_${w}
     - CF_V13_${_}_${g}
 
@@ -574,17 +574,17 @@ proxy-groups:
     - \u8D1F\u8F7D\u5747\u8861
     - \u81EA\u52A8\u9009\u62E9
     - DIRECT
-    - CF_V1_${A}_${U}
-    - CF_V2_${T}_${E}
-    - CF_V3_${S}_${L}
-    - CF_V4_${P}_${W}
-    - CF_V5_${H}_${j}
-    - CF_V6_${R}_${O}
-    - CF_V7_${z}_${G}
+    - CF_V1_${T}_${E}
+    - CF_V2_${S}_${L}
+    - CF_V3_${P}_${W}
+    - CF_V4_${H}_${j}
+    - CF_V5_${R}_${O}
+    - CF_V6_${z}_${G}
+    - CF_V7_${U}_${M}
     - CF_V8_${i}_${y}
     - CF_V9_${c}_${h}
-    - CF_V10_${l}_${b}
-    - CF_V11_${p}_${f}
+    - CF_V10_${l}_${f}
+    - CF_V11_${p}_${b}
     - CF_V12_${$}_${w}
     - CF_V13_${_}_${g}
 
@@ -690,42 +690,25 @@ rules:
 		  "default": "auto",
 		  "outbounds": [
 			"auto",
-			"CF_V1_${A}_${U}",
-			"CF_V2_${T}_${E}",
-			"CF_V3_${S}_${L}",
-			"CF_V4_${P}_${W}",
-			"CF_V5_${H}_${j}",
-			"CF_V6_${R}_${O}",
-			"CF_V7_${z}_${G}",
+			"CF_V1_${T}_${E}",
+			"CF_V2_${S}_${L}",
+			"CF_V3_${P}_${W}",
+			"CF_V4_${H}_${j}",
+			"CF_V5_${R}_${O}",
+			"CF_V6_${z}_${G}",
+			"CF_V7_${U}_${M}",
 			"CF_V8_${i}_${y}",
 			"CF_V9_${c}_${h}",
-			"CF_V10_${l}_${b}",
-			"CF_V11_${p}_${f}",
+			"CF_V10_${l}_${f}",
+			"CF_V11_${p}_${b}",
 			"CF_V12_${$}_${w}",
 			"CF_V13_${_}_${g}"
 		  ]
 		},
 		{
-		  "server": "${A}",
-		  "server_port": ${U},
-		  "tag": "CF_V1_${A}_${U}",
-		  "packet_encoding": "packetaddr",
-		  "transport": {
-			"headers": {
-			  "Host": [
-				"${e}"
-			  ]
-			},
-			"path": "/?ed=2560",
-			"type": "ws"
-		  },
-		  "type": "vless",
-		  "uuid": "${t}"
-		},
-		{
 		  "server": "${T}",
 		  "server_port": ${E},
-		  "tag": "CF_V2_${T}_${E}",
+		  "tag": "CF_V1_${T}_${E}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
@@ -742,7 +725,7 @@ rules:
 		{
 		  "server": "${S}",
 		  "server_port": ${L},
-		  "tag": "CF_V3_${S}_${L}",
+		  "tag": "CF_V2_${S}_${L}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
@@ -759,7 +742,7 @@ rules:
 		{
 		  "server": "${P}",
 		  "server_port": ${W},
-		  "tag": "CF_V4_${P}_${W}",
+		  "tag": "CF_V3_${P}_${W}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
@@ -776,7 +759,7 @@ rules:
 		{
 		  "server": "${H}",
 		  "server_port": ${j},
-		  "tag": "CF_V5_${H}_${j}",
+		  "tag": "CF_V4_${H}_${j}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
@@ -793,7 +776,7 @@ rules:
 		{
 		  "server": "${R}",
 		  "server_port": ${O},
-		  "tag": "CF_V6_${R}_${O}",
+		  "tag": "CF_V5_${R}_${O}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
@@ -810,7 +793,24 @@ rules:
 		{
 		  "server": "${z}",
 		  "server_port": ${G},
-		  "tag": "CF_V7_${z}_${G}",
+		  "tag": "CF_V6_${z}_${G}",
+		  "packet_encoding": "packetaddr",
+		  "transport": {
+			"headers": {
+			  "Host": [
+				"${e}"
+			  ]
+			},
+			"path": "/?ed=2560",
+			"type": "ws"
+		  },
+		  "type": "vless",
+		  "uuid": "${t}"
+		},
+		{
+		  "server": "${U}",
+		  "server_port": ${M},
+		  "tag": "CF_V7_${U}_${M}",
 		  "packet_encoding": "packetaddr",
 		  "transport": {
 			"headers": {
@@ -878,8 +878,8 @@ rules:
 		},
 		{
 		  "server": "${l}",
-		  "server_port": ${b},
-		  "tag": "CF_V10_${l}_${b}",
+		  "server_port": ${f},
+		  "tag": "CF_V10_${l}_${f}",
 		  "tls": {
 			"enabled": true,
 			"server_name": "${e}",
@@ -904,8 +904,8 @@ rules:
 		},
 		{
 		  "server": "${p}",
-		  "server_port": ${f},
-		  "tag": "CF_V11_${p}_${f}",
+		  "server_port": ${b},
+		  "tag": "CF_V11_${p}_${b}",
 		  "tls": {
 			"enabled": true,
 			"server_name": "${e}",
@@ -988,17 +988,17 @@ rules:
 		  "tag": "auto",
 		  "type": "urltest",
 		  "outbounds": [
-			"CF_V1_${A}_${U}",
-			"CF_V2_${T}_${E}",
-			"CF_V3_${S}_${L}",
-			"CF_V4_${P}_${W}",
-			"CF_V5_${H}_${j}",
-			"CF_V6_${R}_${O}",
-			"CF_V7_${z}_${G}",
+			"CF_V1_${T}_${E}",
+			"CF_V2_${S}_${L}",
+			"CF_V3_${P}_${W}",
+			"CF_V4_${H}_${j}",
+			"CF_V5_${R}_${O}",
+			"CF_V6_${z}_${G}",
+			"CF_V7_${U}_${M}",
 			"CF_V8_${i}_${y}",
 			"CF_V9_${c}_${h}",
-			"CF_V10_${l}_${b}",
-			"CF_V11_${p}_${f}",
+			"CF_V10_${l}_${f}",
+			"CF_V11_${p}_${b}",
 			"CF_V12_${$}_${w}",
 			"CF_V13_${_}_${g}"
 		  ],
@@ -1086,8 +1086,8 @@ rules:
 	  }
 	}`}function ke(t,e){return`${btoa(`vless://${t}@${i}:${y}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V8_${i}_${y}
 vless://${t}@${c}:${h}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V9_${c}_${h}
-vless://${t}@${l}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${b}
-vless://${t}@${p}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${f}
+vless://${t}@${l}:${f}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V10_${l}_${f}
+vless://${t}@${p}:${b}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V11_${p}_${b}
 vless://${t}@${$}:${w}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V12_${$}_${w}
 vless://${t}@${_}:${g}?encryption=none&security=tls&sni=${e}&fp=randomized&type=ws&host=${e}&path=%2F%3Fed%3D2560#CF_V13_${_}_${g}`)}`}function ve(t,e){return`
 port: 7890
@@ -1147,10 +1147,10 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V10_${l}_${b}
+- name: CF_V10_${l}_${f}
   type: vless
   server: ${l.replace(/[\[\]]/g,"")}
-  port: ${b}
+  port: ${f}
   uuid: ${t}
   udp: false
   tls: true
@@ -1161,10 +1161,10 @@ proxies:
     headers:
       Host: ${e}
 
-- name: CF_V11_${p}_${f}
+- name: CF_V11_${p}_${b}
   type: vless
   server: ${p.replace(/[\[\]]/g,"")}
-  port: ${f}
+  port: ${b}
   uuid: ${t}
   udp: false
   tls: true
@@ -1211,8 +1211,8 @@ proxy-groups:
   proxies:
     - CF_V8_${i}_${y}
     - CF_V9_${c}_${h}
-    - CF_V10_${l}_${b}
-    - CF_V11_${p}_${f}
+    - CF_V10_${l}_${f}
+    - CF_V11_${p}_${b}
     - CF_V12_${$}_${w}
     - CF_V13_${_}_${g}
 
@@ -1224,8 +1224,8 @@ proxy-groups:
   proxies:
     - CF_V8_${i}_${y}
     - CF_V9_${c}_${h}
-    - CF_V10_${l}_${b}
-    - CF_V11_${p}_${f}
+    - CF_V10_${l}_${f}
+    - CF_V11_${p}_${b}
     - CF_V12_${$}_${w}
     - CF_V13_${_}_${g}
 
@@ -1237,8 +1237,8 @@ proxy-groups:
     - DIRECT
     - CF_V8_${i}_${y}
     - CF_V9_${c}_${h}
-    - CF_V10_${l}_${b}
-    - CF_V11_${p}_${f}
+    - CF_V10_${l}_${f}
+    - CF_V11_${p}_${b}
     - CF_V12_${$}_${w}
     - CF_V13_${_}_${g}
 
@@ -1346,8 +1346,8 @@ rules:
 				"auto",
 				"CF_V8_${i}_${y}",
 				"CF_V9_${c}_${h}",
-				"CF_V10_${l}_${b}",
-				"CF_V11_${p}_${f}",
+				"CF_V10_${l}_${f}",
+				"CF_V11_${p}_${b}",
 				"CF_V12_${$}_${w}",
 				"CF_V13_${_}_${g}"
 			  ]
@@ -1406,8 +1406,8 @@ rules:
 			},
 			{
 			  "server": "${l}",
-			  "server_port": ${b},
-			  "tag": "CF_V10_${l}_${b}",
+			  "server_port": ${f},
+			  "tag": "CF_V10_${l}_${f}",
 			  "tls": {
 				"enabled": true,
 				"server_name": "${e}",
@@ -1432,8 +1432,8 @@ rules:
 			},
 			{
 			  "server": "${p}",
-			  "server_port": ${f},
-			  "tag": "CF_V11_${p}_${f}",
+			  "server_port": ${b},
+			  "tag": "CF_V11_${p}_${b}",
 			  "tls": {
 				"enabled": true,
 				"server_name": "${e}",
@@ -1518,8 +1518,8 @@ rules:
 			  "outbounds": [
 				"CF_V8_${i}_${y}",
 				"CF_V9_${c}_${h}",
-				"CF_V10_${l}_${b}",
-				"CF_V11_${p}_${f}",
+				"CF_V10_${l}_${f}",
+				"CF_V11_${p}_${b}",
 				"CF_V12_${$}_${w}",
 				"CF_V13_${_}_${g}"
 			  ],

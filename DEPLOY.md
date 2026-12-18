@@ -35,9 +35,17 @@
 
 ## 部署后验证
 
-- `https://go.liyihao.eu.org/` → 静态导航首页
-- `https://go.liyihao.eu.org/<uuid>` → VLESS 配置/分享页
-- 客户端：VLESS + WS + TLS，服务器 `go.liyihao.eu.org`，端口 443，path `/<你的uuid>`
+- `https://go.liyihao.eu.org/` → 静态导航首页（不受口令影响）
+- `https://go.liyihao.eu.org/<uuid>?key=<你的AUTH_KEY>` → VLESS 配置/分享页（**需要口令**）
+- 不带或错误的 key → 返回 403 Forbidden
+- 客户端：VLESS + WS + TLS，服务器 `go.liyihao.eu.org`，端口 443，path `/<你的uuid>`；**客户端连接不受口令影响**
+
+## 配置页口令保护
+
+配置页已加口令：访问 `/<uuid>` 需带查询参数 `?key=<口令>`，否则 403。口令从环境变量 `AUTH_KEY` 读取（兼容 `authkey`）。
+- 你已在 CF 后台添加了 `AUTH_KEY` 变量，口令就是它的值。
+- 若还没设变量，配置页不做校验（向后兼容）。
+- WebSocket 代理连接**不走口令校验**，客户端照常用。
 
 ## 自定义变量（可选）
 
@@ -45,6 +53,7 @@
 
 | 变量 | 说明 | 默认值 |
 |---|---|---|
+| `AUTH_KEY` | 配置页访问口令（建议用 Secret 加密） | 无（不设则不校验） |
 | `uuid` | 节点 UUID | `86c50e3a-5b87-49dd-bd20-03c7f2735e40` |
 | `proxyip` | 反代 IP/域名 | `pyip.ygkkk.dpdns.org` |
 
