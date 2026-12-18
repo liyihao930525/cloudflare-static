@@ -1,41 +1,53 @@
-# cloudflare-static 部署说明（Cloudflare Pages 原生模式）
+# Cloudflare Pages 部署说明（明文 VLESS + 静态页）
 
-本项目按源项目 `yonggekkk/Cloudflare-vless-trojan` 的官方方式部署：**Cloudflare Pages + 高级模式 `_worker.js`**，不走 `wrangler deploy`，因此不会触发 Workers 的启动 CPU 超限（错误 10021）。
+## 本次改动：修复 "Script startup exceeded CPU time limit"
 
-## 目录与工作原理
+上一次部署报 **启动 CPU 超限**，根源是源项目的 **600KB 混淆脚本**在模块顶层做大量字符串洗牌计算，
+Cloudflare 无论 Workers 还是 Pages 都会限制启动阶段的 CPU 时间，因此混淆脚本过不了验证。
 
-- 静态站点输出目录：`public/`（来自 webPages 的前端 demo 合集，`/` 为导航首页）。
-- 代理入口：`public/_worker.js`（源项目 VLESS 混淆脚本 + 一层静态转发逻辑）。
-- Pages 高级模式下 `_worker.js` 接管全部请求，因此我们在其 `fetch` 入口加了转发逻辑：
-  - 普通 GET/HEAD 请求先查静态资源，命中就返回静态页（首页、各 demo）；
-  - WebSocket 升级请求、以及静态目录里不存在的路径（如 `/<uuid>`），回退给 VLESS 代理逻辑。
-- 效果：浏览器访问首页/demo 走静态托管，代理客户端的 WebSocket 连接走 VLESS 代理，二者共存。
+本次已把 `public/_worker.js` 换成源项目自带的 **明文版 VLESS 脚本**：
+- 协议、uuid、用法 **完全不变**（还是 VLESS + WS + TLS），只是代码不混淆；
+- 顶层零洗牌循环，启动极快，不会再触发 CPU 超限；
+- 已本地实测：静态首页 ✅、demo ✅、`/<uuid>` 配置页 ✅、WebSocket 代理升级 101 ✅。
 
-## Cloudflare 后台操作步骤（重点）
+---
 
-> 你的项目是 **Pages** 项目。当前构建命令填了 `npx wrangler deploy` 是错的，会导致 Workers 部署模式并触发各种报错。改成 Pages 原生即可。
+## 你要做的：只需重新部署（不用改任何 CF 设置）
 
-1. 进入 [Cloudflare Dashboard](https://dash.cloudflare.com) → **Workers & Pages** → 选中 **`cloudflare-static`**（Pages 项目）。
-2. 打开 **Settings（设置）** → **Build & deployment（构建和部署）** → **Build configuration（构建配置）** → 点 **Edit（编辑）**。
-3. 按如下填写：
-   - **Build command（构建命令）**：**留空**（删除 `npx wrangler deploy`，一个字都不要留）。
-   - **Build output directory（构建输出目录）**：`public`
-   - **Root directory（根目录）**：留空（默认 `/`）。
-   - 保存。
-4. （可选）配置环境变量：**Settings → Variables** 添加，不填则用脚本内置默认值：
-   - `uuid`：你的节点 UUID（默认 `86c50e3a-5b87-49dd-bd20-03c7f2735e40`）
-   - `proxyip`：反代 IP/域名（默认 `pyip.ygkkk.dpdns.org`）
-   - `ip1` ~ `ip13`、`pt1` ~ `pt13`：订阅节点优选 IP/端口（可选）
-5. 回到 **Deployments（部署）** 标签 → 点 **Retry（重试）** 或重新推送触发部署。
-6. 部署完成后验证：
-   - 浏览器打开 `https://go.liyihao.eu.org/` → 应看到静态导航首页；
-   - 浏览器打开 `https://go.liyihao.eu.org/<你的uuid>` → 应看到 VLESS 配置信息/分享链接页。
+代码已推送到 `main`，你现有的 Pages 项目会自动重新构建。如果没自动触发：
 
-## VLESS 客户端
+**你的 Pages 项目 → Deployments → 最新一次 → 点 Retry（重试）**
 
-- 协议：VLESS + WebSocket + TLS，服务器填 `go.liyihao.eu.org`，端口 443，path 填 `/<你的uuid>`，UUID 填上面那个值。
-- 各平台客户端见源项目 `Vless_workers_pages/` 与 README 的说明。
+构建设置保持你上次填的即可（这台项目已经建好，不用重建）：
 
-## 关于 VLESS / Trojan 二选一
+| 字段 | 值 |
+|---|---|
+| Framework preset | None |
+| Build command | 留空 |
+| Build output directory | `public` |
+| Root directory | `/` |
 
-源项目的 VLESS 和 Trojan 是两套独立脚本，一个 Pages 项目只能用一个。当前启用的是 **VLESS**。若要换 Trojan：把 `Trojan_workers_pages/_worker.js` 的内容按同样方式（修 const + 加静态转发层）替换 `public/_worker.js`，变量改用 `pswd`，重新部署。
+> 如果之前域名已从旧 Workers 项目解绑，部署成功后到 **Settings → Domains** 把
+> `go.liyihao.eu.org` 绑定到这个 Pages 项目。
+
+---
+
+## 部署后验证
+
+- `https://go.liyihao.eu.org/` → 静态导航首页
+- `https://go.liyihao.eu.org/<uuid>` → VLESS 配置/分享链接页
+- VLESS 客户端：协议 VLESS + WS + TLS，服务器 `go.liyihao.eu.org`，端口 443，path `/<你的uuid>`
+
+## 自定义变量（可选）
+
+**Settings → Variables and Secrets**，不填则用脚本内置默认值：
+
+| 变量 | 说明 | 默认值 |
+|---|---|---|
+| `uuid` | 节点 UUID | `86c50e3a-5b87-49dd-bd20-03c7f2735e40` |
+| `proxyip` | 反代 IP/域名 | `pyip.ygkkk.dpdns.org` |
+
+## 说明
+
+- 静态页与代理共存：普通 GET 先查静态资源，命中就返回；节点路径（含 uuid）和 WebSocket 升级回退给 VLESS 代理。
+- VLESS 和 Trojan 二选一，当前为 VLESS。
